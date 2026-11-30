@@ -17,3 +17,4 @@ server/device-art/
 lab/text/results-*.json
 keystore.properties
 .vercel
+!.env.example
