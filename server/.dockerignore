@@ -5,3 +5,6 @@ memory.json
 *.log
 .env*
 Dockerfile
+site/.vercel
+site/.env*
+site/.claude

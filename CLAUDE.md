@@ -53,8 +53,16 @@ cd android && ./gradlew assembleRelease              # signed APK (android/relea
                                                      # both gitignored — BACK THE KEYSTORE UP; losing it breaks updates)
 ```
 
-After an app release: copy `android/app/build/outputs/apk/release/app-release.apk` to `server/site/aear.apk` and
-redeploy the server, so the site's Download button serves the new build.
+After an app release: copy `android/app/build/outputs/apk/release/app-release.apk` to `server/site/aear.apk`.
+
+The site is live at https://aear.omisaur.app (Vercel project `aear`, static, deployed from `server/site`):
+
+```bash
+cd server/site && vercel deploy --prod --yes
+```
+
+`vercel link`/`env pull` writes a `.env.local` with a Vercel token into `server/site`; `.vercelignore` keeps it out of
+the upload, but delete it if it appears. The same folder is also served by the Cloud Run server at `/`.
 
 Deploy the server (gracelabsindia GCP; always pass project and account, never change the global gcloud config):
 
