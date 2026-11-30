@@ -1,0 +1,7 @@
+node_modules
+data
+device-art
+memory.json
+*.log
+.env*
+Dockerfile

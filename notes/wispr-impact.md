@@ -1,0 +1,12 @@
+Who benefits, and roughly how many: India has about 4.8 million blind people and 29 million more with serious vision loss (national blindness survey, 2015–19). The first to benefit are those who already carry an Android phone and a pair of budget earbuds. Nobody publishes that number, so my working estimate is one in ten of the blind population, about 480,000 people. A second group benefits quietly: the family members, colleagues and strangers who get asked for help with a phone several times a day. My first-year goal is 10,000 regular users, reached through blind schools and associations.
+
+What changes compared with today: Today a blind person swipes through an app one button at a time. When a button has no label, they are stuck. They then wait for someone sighted, or hand their unlocked phone to a stranger at a bus stop, along with their messages and OTPs. With aear they say what they want and hear the result. Booking an auto goes from several minutes of swiping, or not possible at all, to one sentence and a "haan". They do it alone, with the phone in a pocket and one hand on the cane, and nobody nearby hears their messages. They need no new device, only the earbuds they already own. The real change is that getting home, replying to family and ordering medicine stop depending on who happens to be standing nearby.
+
+How you'd know it worked: I would run a four-week pilot with 50 blind users and measure each of them against their own first week on TalkBack.
+- Tasks finished without sighted help: target 90% of tasks started by voice.
+- Time to book a ride: target under 60 seconds.
+- "How many times did you ask someone for help with your phone this week?": target half the first-week number.
+- Still using it daily after 30 days: target 60% of users.
+- Wrong actions, such as a wrong contact or wrong destination: target fewer than 1 in 100 tasks.
+
+The main risk: aear acts for someone who cannot check the screen. A wrong booking or a message to the wrong person does more harm to a blind user than to anyone else, because they may not find out until later. One bad mistake could end their trust in it. So aear repeats the place, the person and the price before anything that costs money, books only on a clear yes, and never operates banking or UPI apps. The honest limit is that it needs mobile data to work today, and its speech recognition is strongest in Hindi and English. Other Indian languages will need real testing with real speakers before I claim them.

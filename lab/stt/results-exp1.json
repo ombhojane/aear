@@ -1,0 +1,480 @@
+{
+  "A audio→flash-lite": [
+    {
+      "id": "en-timer",
+      "lang": "en",
+      "ok": false,
+      "why": "no tool call",
+      "ms": 1121
+    },
+    {
+      "id": "en-call",
+      "lang": "en",
+      "ok": false,
+      "why": "name=\"Sohan\"",
+      "ms": 1204,
+      "args": {
+        "name": "Sohan"
+      }
+    },
+    {
+      "id": "en-weather",
+      "lang": "en",
+      "ok": true,
+      "why": "",
+      "ms": 1400,
+      "args": {
+        "place": "Mumbai"
+      }
+    },
+    {
+      "id": "en-play",
+      "lang": "en",
+      "ok": false,
+      "why": "no tool call",
+      "ms": 1770
+    },
+    {
+      "id": "en-remind",
+      "lang": "en",
+      "ok": false,
+      "why": "no tool call",
+      "ms": 2662
+    },
+    {
+      "id": "en-torch",
+      "lang": "en",
+      "ok": false,
+      "why": "no tool call",
+      "ms": 786
+    },
+    {
+      "id": "en-search",
+      "lang": "en",
+      "ok": false,
+      "why": "no tool call",
+      "ms": 350
+    },
+    {
+      "id": "en-whatsapp",
+      "lang": "en",
+      "ok": false,
+      "why": "no tool call",
+      "ms": 378
+    },
+    {
+      "id": "hi-timer",
+      "lang": "hi",
+      "ok": false,
+      "why": "no tool call",
+      "ms": 328
+    },
+    {
+      "id": "hi-call",
+      "lang": "hi",
+      "ok": false,
+      "why": "no tool call",
+      "ms": 425
+    },
+    {
+      "id": "hi-weather",
+      "lang": "hi",
+      "ok": false,
+      "why": "no tool call",
+      "ms": 345
+    },
+    {
+      "id": "hx-play",
+      "lang": "hinglish",
+      "ok": false,
+      "why": "no tool call",
+      "ms": 306
+    },
+    {
+      "id": "hx-alarm",
+      "lang": "hinglish",
+      "ok": false,
+      "why": "no tool call",
+      "ms": 303
+    },
+    {
+      "id": "hx-msg",
+      "lang": "hinglish",
+      "ok": false,
+      "why": "no tool call",
+      "ms": 333
+    },
+    {
+      "id": "hx-volume",
+      "lang": "hinglish",
+      "ok": false,
+      "why": "no tool call",
+      "ms": 313
+    },
+    {
+      "id": "hx-news",
+      "lang": "hinglish",
+      "ok": false,
+      "why": "no tool call",
+      "ms": 205
+    }
+  ],
+  "A audio→3.6-flash": [
+    {
+      "id": "en-timer",
+      "lang": "en",
+      "ok": false,
+      "why": "no tool call",
+      "ms": 277
+    },
+    {
+      "id": "en-call",
+      "lang": "en",
+      "ok": false,
+      "why": "no tool call",
+      "ms": 459
+    },
+    {
+      "id": "en-weather",
+      "lang": "en",
+      "ok": false,
+      "why": "no tool call",
+      "ms": 2548
+    },
+    {
+      "id": "en-play",
+      "lang": "en",
+      "ok": false,
+      "why": "no tool call",
+      "ms": 1650
+    },
+    {
+      "id": "en-remind",
+      "lang": "en",
+      "ok": false,
+      "why": "no tool call",
+      "ms": 615
+    },
+    {
+      "id": "en-torch",
+      "lang": "en",
+      "ok": false,
+      "why": "no tool call",
+      "ms": 466
+    },
+    {
+      "id": "en-search",
+      "lang": "en",
+      "ok": false,
+      "why": "no tool call",
+      "ms": 571
+    },
+    {
+      "id": "en-whatsapp",
+      "lang": "en",
+      "ok": false,
+      "why": "no tool call",
+      "ms": 460
+    },
+    {
+      "id": "hi-timer",
+      "lang": "hi",
+      "ok": false,
+      "why": "no tool call",
+      "ms": 343
+    },
+    {
+      "id": "hi-call",
+      "lang": "hi",
+      "ok": false,
+      "why": "no tool call",
+      "ms": 316
+    },
+    {
+      "id": "hi-weather",
+      "lang": "hi",
+      "ok": false,
+      "why": "no tool call",
+      "ms": 332
+    },
+    {
+      "id": "hx-play",
+      "lang": "hinglish",
+      "ok": false,
+      "why": "no tool call",
+      "ms": 314
+    },
+    {
+      "id": "hx-alarm",
+      "lang": "hinglish",
+      "ok": false,
+      "why": "no tool call",
+      "ms": 373
+    },
+    {
+      "id": "hx-msg",
+      "lang": "hinglish",
+      "ok": false,
+      "why": "no tool call",
+      "ms": 376
+    },
+    {
+      "id": "hx-volume",
+      "lang": "hinglish",
+      "ok": false,
+      "why": "no tool call",
+      "ms": 323
+    },
+    {
+      "id": "hx-news",
+      "lang": "hinglish",
+      "ok": false,
+      "why": "no tool call",
+      "ms": 326
+    }
+  ],
+  "A audio→3.8-flash": [
+    {
+      "id": "en-timer",
+      "lang": "en",
+      "ok": false,
+      "why": "no tool call",
+      "ms": 326
+    },
+    {
+      "id": "en-call",
+      "lang": "en",
+      "ok": false,
+      "why": "no tool call",
+      "ms": 181
+    },
+    {
+      "id": "en-weather",
+      "lang": "en",
+      "ok": false,
+      "why": "no tool call",
+      "ms": 617
+    },
+    {
+      "id": "en-play",
+      "lang": "en",
+      "ok": false,
+      "why": "no tool call",
+      "ms": 386
+    },
+    {
+      "id": "en-remind",
+      "lang": "en",
+      "ok": false,
+      "why": "no tool call",
+      "ms": 737
+    },
+    {
+      "id": "en-torch",
+      "lang": "en",
+      "ok": false,
+      "why": "no tool call",
+      "ms": 252
+    },
+    {
+      "id": "en-search",
+      "lang": "en",
+      "ok": false,
+      "why": "no tool call",
+      "ms": 1284
+    },
+    {
+      "id": "en-whatsapp",
+      "lang": "en",
+      "ok": false,
+      "why": "no tool call",
+      "ms": 2540
+    },
+    {
+      "id": "hi-timer",
+      "lang": "hi",
+      "ok": false,
+      "why": "no tool call",
+      "ms": 708
+    },
+    {
+      "id": "hi-call",
+      "lang": "hi",
+      "ok": false,
+      "why": "no tool call",
+      "ms": 300
+    },
+    {
+      "id": "hi-weather",
+      "lang": "hi",
+      "ok": false,
+      "why": "no tool call",
+      "ms": 288
+    },
+    {
+      "id": "hx-play",
+      "lang": "hinglish",
+      "ok": false,
+      "why": "no tool call",
+      "ms": 266
+    },
+    {
+      "id": "hx-alarm",
+      "lang": "hinglish",
+      "ok": false,
+      "why": "no tool call",
+      "ms": 334
+    },
+    {
+      "id": "hx-msg",
+      "lang": "hinglish",
+      "ok": false,
+      "why": "no tool call",
+      "ms": 303
+    },
+    {
+      "id": "hx-volume",
+      "lang": "hinglish",
+      "ok": false,
+      "why": "no tool call",
+      "ms": 280
+    },
+    {
+      "id": "hx-news",
+      "lang": "hinglish",
+      "ok": false,
+      "why": "no tool call",
+      "ms": 292
+    }
+  ],
+  "B lite-ASR→3.6-flash": [
+    {
+      "id": "en-timer",
+      "lang": "en",
+      "ok": false,
+      "why": "no tool call",
+      "ms": 570,
+      "text": ""
+    },
+    {
+      "id": "en-call",
+      "lang": "en",
+      "ok": false,
+      "why": "no tool call",
+      "ms": 335,
+      "text": ""
+    },
+    {
+      "id": "en-weather",
+      "lang": "en",
+      "ok": false,
+      "why": "no tool call",
+      "ms": 417,
+      "text": ""
+    },
+    {
+      "id": "en-play",
+      "lang": "en",
+      "ok": false,
+      "why": "no tool call",
+      "ms": 915,
+      "text": ""
+    },
+    {
+      "id": "en-remind",
+      "lang": "en",
+      "ok": false,
+      "why": "no tool call",
+      "ms": 3014,
+      "text": ""
+    },
+    {
+      "id": "en-torch",
+      "lang": "en",
+      "ok": false,
+      "why": "no tool call",
+      "ms": 2860,
+      "text": ""
+    },
+    {
+      "id": "en-search",
+      "lang": "en",
+      "ok": false,
+      "why": "no tool call",
+      "ms": 546,
+      "text": ""
+    },
+    {
+      "id": "en-whatsapp",
+      "lang": "en",
+      "ok": false,
+      "why": "no tool call",
+      "ms": 473,
+      "text": ""
+    },
+    {
+      "id": "hi-timer",
+      "lang": "hi",
+      "ok": false,
+      "why": "no tool call",
+      "ms": 505,
+      "text": ""
+    },
+    {
+      "id": "hi-call",
+      "lang": "hi",
+      "ok": false,
+      "why": "no tool call",
+      "ms": 486,
+      "text": ""
+    },
+    {
+      "id": "hi-weather",
+      "lang": "hi",
+      "ok": false,
+      "why": "no tool call",
+      "ms": 465,
+      "text": ""
+    },
+    {
+      "id": "hx-play",
+      "lang": "hinglish",
+      "ok": false,
+      "why": "no tool call",
+      "ms": 481,
+      "text": ""
+    },
+    {
+      "id": "hx-alarm",
+      "lang": "hinglish",
+      "ok": false,
+      "why": "no tool call",
+      "ms": 918,
+      "text": ""
+    },
+    {
+      "id": "hx-msg",
+      "lang": "hinglish",
+      "ok": false,
+      "why": "no tool call",
+      "ms": 1550,
+      "text": ""
+    },
+    {
+      "id": "hx-volume",
+      "lang": "hinglish",
+      "ok": false,
+      "why": "no tool call",
+      "ms": 1430,
+      "text": ""
+    },
+    {
+      "id": "hx-news",
+      "lang": "hinglish",
+      "ok": false,
+      "why": "no tool call",
+      "ms": 846,
+      "text": ""
+    }
+  ]
+}

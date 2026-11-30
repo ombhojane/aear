@@ -1,0 +1,313 @@
+<title>Omi Ear</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: one reading column (~760px) of lab-notebook sections; measured facts in mono, ideas as a sorted board */
+:root {
+  --bg: #F3F5F4;
+  --surface: #FFFFFF;
+  --ink: #141A17;
+  --muted: #5B6661;
+  --line: #D9DFDC;
+  --accent: #2E7D57;      /* Omi green */
+  --accent-soft: #E1EFE7;
+  --measure: #A8620F;     /* measured numbers */
+  --warn: #B23A2E;
+  --font-display: "Bricolage Grotesque", "Avenir Next", system-ui, sans-serif;
+  --font-body: "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, "SF Mono", Menlo, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0E1311; --surface: #161D1A; --ink: #E4EAE7; --muted: #94A39C; --line: #29332F;
+    --accent: #5FC48E; --accent-soft: #1B2E24; --measure: #E3A04F; --warn: #F07A6C; color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #0E1311; --surface: #161D1A; --ink: #E4EAE7; --muted: #94A39C; --line: #29332F;
+  --accent: #5FC48E; --accent-soft: #1B2E24; --measure: #E3A04F; --warn: #F07A6C; color-scheme: dark;
+}
+* { box-sizing: border-box; }
+body {
+  background: var(--bg); color: var(--ink); font: 15.5px/1.6 var(--font-body);
+  padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px));
+  padding-block: 40px 80px;
+}
+main { max-width: 780px; margin: 0 auto; display: flex; flex-direction: column; gap: 56px; }
+h1, h2, h3 { font-family: var(--font-display); text-wrap: balance; margin: 0; line-height: 1.15; }
+h1 { font-size: clamp(2.2rem, 6vw, 3.2rem); font-weight: 700; letter-spacing: -0.02em; }
+h2 { font-size: 1.55rem; font-weight: 700; letter-spacing: -0.01em; }
+h3 { font-size: 1.08rem; font-weight: 700; }
+p { margin: 0; max-width: 66ch; }
+section { display: flex; flex-direction: column; gap: 18px; }
+.eyebrow { font: 500 0.74rem/1 var(--font-mono); letter-spacing: 0.09em; text-transform: uppercase; color: var(--muted); }
+.lede { font-size: 1.12rem; color: var(--muted); }
+.lede strong { color: var(--ink); }
+code, .mono { font-family: var(--font-mono); font-size: 0.88em; }
+.m { font-family: var(--font-mono); color: var(--measure); font-variant-numeric: tabular-nums; font-weight: 500; }
+.status { display: inline-flex; align-items: center; gap: 8px; font: 500 0.82rem/1 var(--font-mono); color: var(--accent); background: var(--accent-soft); padding: 7px 11px; border-radius: 999px; width: fit-content; }
+.status::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--accent); }
+
+/* device sheet */
+.sheet { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); border: 1px solid var(--line); border-radius: 10px; background: var(--surface); overflow: hidden; }
+.sheet div { padding: 12px 14px; border-right: 1px solid var(--line); border-bottom: 1px solid var(--line); display: flex; flex-direction: column; gap: 3px; min-width: 0; }
+.sheet dt { font: 500 0.7rem/1.2 var(--font-mono); text-transform: uppercase; letter-spacing: 0.07em; color: var(--muted); }
+.sheet dd { margin: 0; font-weight: 600; overflow-wrap: anywhere; }
+
+/* tables */
+.tablewrap { overflow-x: auto; border: 1px solid var(--line); border-radius: 10px; background: var(--surface); }
+table { border-collapse: collapse; width: 100%; min-width: 560px; font-size: 0.93rem; }
+th, td { text-align: left; padding: 10px 14px; border-bottom: 1px solid var(--line); vertical-align: top; }
+th { font: 500 0.72rem/1.2 var(--font-mono); text-transform: uppercase; letter-spacing: 0.07em; color: var(--muted); background: var(--bg); }
+tr:last-child td { border-bottom: 0; }
+.pill { display: inline-block; font: 500 0.74rem/1 var(--font-mono); padding: 4px 8px; border-radius: 6px; white-space: nowrap; }
+.pill.go { background: var(--accent-soft); color: var(--accent); }
+.pill.no { background: color-mix(in srgb, var(--warn) 14%, transparent); color: var(--warn); }
+.pill.meh { background: color-mix(in srgb, var(--measure) 16%, transparent); color: var(--measure); }
+
+/* latency bar */
+.lat { display: flex; flex-direction: column; gap: 10px; background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 18px; }
+.track { position: relative; height: 34px; border-radius: 6px; background: var(--bg); overflow: hidden; }
+.seg { position: absolute; top: 0; bottom: 0; display: flex; align-items: center; padding-left: 8px; font: 500 0.72rem/1 var(--font-mono); color: var(--ink); white-space: nowrap; overflow: hidden; border-right: 2px solid var(--surface); }
+.seg.tok { background: color-mix(in srgb, var(--measure) 30%, transparent); }
+.seg.ws { background: color-mix(in srgb, var(--measure) 18%, transparent); }
+.seg.setup { background: repeating-linear-gradient(135deg, var(--accent-soft) 0 6px, transparent 6px 12px); }
+.seg.talk { background: var(--accent-soft); color: var(--accent); }
+.seg.wait { background: color-mix(in srgb, var(--warn) 18%, transparent); }
+.seg.reply { background: var(--accent); color: var(--surface); }
+.axis { display: flex; justify-content: space-between; font: 0.72rem/1 var(--font-mono); color: var(--muted); font-variant-numeric: tabular-nums; }
+.caption { font-size: 0.86rem; color: var(--muted); }
+
+/* principles */
+.principles { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px; }
+.principle { display: flex; flex-direction: column; gap: 8px; padding: 16px; background: var(--surface); border: 1px solid var(--line); border-radius: 10px; min-width: 0; }
+.principle .fact { font: 500 0.78rem/1.4 var(--font-mono); color: var(--muted); }
+.principle p { font-size: 0.93rem; }
+
+/* diagram */
+.diagram { overflow-x: auto; background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 12px; }
+.diagram svg { display: block; min-width: 640px; width: 100%; height: auto; }
+.diagram .box { fill: var(--bg); stroke: var(--line); stroke-width: 1.5; }
+.diagram .box.hot { fill: var(--accent-soft); stroke: var(--accent); }
+.diagram .t { fill: var(--ink); font: 600 13px var(--font-body); }
+.diagram .s { fill: var(--muted); font: 11px var(--font-mono); }
+.diagram .a { stroke: var(--muted); stroke-width: 1.5; fill: none; marker-end: url(#arr); }
+.diagram .a.g { stroke: var(--accent); }
+.diagram .al { fill: var(--muted); font: 10.5px var(--font-mono); }
+.diagram #arr path { fill: var(--muted); }
+
+/* idea board */
+.board { display: flex; flex-direction: column; gap: 26px; }
+.lane { display: flex; flex-direction: column; gap: 12px; }
+.lane > header { display: flex; align-items: baseline; gap: 12px; flex-wrap: wrap; border-bottom: 1px solid var(--line); padding-bottom: 8px; }
+.lane > header p { color: var(--muted); font-size: 0.9rem; }
+.ideas { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 12px; }
+.idea { display: flex; flex-direction: column; gap: 6px; padding: 14px 15px; background: var(--surface); border: 1px solid var(--line); border-radius: 10px; min-width: 0; }
+.idea.pick { border-color: var(--accent); box-shadow: inset 0 0 0 1px var(--accent); }
+.idea h3 { font-size: 1rem; }
+.idea p { font-size: 0.9rem; color: var(--muted); }
+.idea .say { font: 0.82rem/1.45 var(--font-mono); color: var(--ink); }
+.idea footer { margin-top: auto; padding-top: 4px; display: flex; gap: 6px; flex-wrap: wrap; }
+
+/* roadmap */
+.phases { display: flex; flex-direction: column; border-left: 2px solid var(--line); margin-left: 6px; }
+.phase { position: relative; padding: 0 0 22px 22px; display: flex; flex-direction: column; gap: 6px; }
+.phase::before { content: ""; position: absolute; left: -7px; top: 5px; width: 12px; height: 12px; border-radius: 50%; background: var(--bg); border: 2px solid var(--muted); }
+.phase.done::before { background: var(--accent); border-color: var(--accent); }
+.phase ul { margin: 0; padding-left: 18px; color: var(--muted); font-size: 0.93rem; }
+.phase li { margin: 2px 0; }
+.phase .eyebrow { color: var(--ink); }
+
+ul.plain { margin: 0; padding-left: 18px; display: flex; flex-direction: column; gap: 6px; max-width: 70ch; }
+pre { margin: 0; overflow-x: auto; background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 14px 16px; font: 0.84rem/1.6 var(--font-mono); }
+a { color: var(--accent); }
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; } }
+</style>
+
+<main>
+  <header style="display:flex;flex-direction:column;gap:14px">
+    <span class="eyebrow">omisaur · earbuds lab · 16 Nov 2026</span>
+    <h1>Omi Ear</h1>
+    <p class="lede">Turning a ₹1,299 pair of <strong>boAt Airdopes Prime Supreme</strong> into the interface for Omi: tap, talk, and Omi answers in your ear. The prototype already works on the Mac: <strong>left triple-tap → speak → Omi replies through the buds</strong>, about <span class="m">0.7 s</span> after your last word.</p>
+    <span class="status">working prototype · Mac + Gemini 3.8 Live</span>
+  </header>
+
+  <section>
+    <span class="eyebrow">1 · The hardware, as the Mac sees it</span>
+    <h2>A good speaker, a few buttons, and a mic you shouldn't use</h2>
+    <dl class="sheet">
+      <div><dt>Model</dt><dd>Airdopes Prime Supreme</dd></div>
+      <div><dt>Bluetooth</dt><dd>v6.1 · 24:DF:17:B1:CB:19</dd></div>
+      <div><dt>Profiles offered</dt><dd>A2DP · AVRCP · HFP</dd></div>
+      <div><dt>Not offered</dt><dd>LE Audio · BLE GATT</dd></div>
+      <div><dt>On the Mac</dt><dd>Output only, <span class="m">0</span> input channels</dd></div>
+      <div><dt>Stream</dt><dd><span class="m">44.1 kHz</span> stereo</dd></div>
+      <div><dt>Mics</dt><dd>4 · ENx (spec sheet)</dd></div>
+      <div><dt>Battery</dt><dd><span class="m">100%</span> · 60 h with case</dd></div>
+    </dl>
+    <p>Measured gesture map. A probe registered as the Mac's "Now Playing" app, Omi read each step into your ear, and every event was logged against the step that was asked for.</p>
+    <div class="tablewrap">
+      <table>
+        <thead><tr><th>Gesture</th><th>What the host receives</th><th>Use for Omi</th></tr></thead>
+        <tbody>
+          <tr><td>1 tap (L or R)</td><td><code>play</code> / <code>pause</code> (AVRCP)</td><td><span class="pill meh">keep for music</span></td></tr>
+          <tr><td>2 taps</td><td>Nothing; the buds switch spatial/beast mode themselves</td><td><span class="pill no">taken by the buds</span></td></tr>
+          <tr><td>3 taps · left</td><td><code>previousTrack</code></td><td><span class="pill go">Mac trigger (live now)</span></td></tr>
+          <tr><td>3 taps · right</td><td><code>nextTrack</code></td><td><span class="pill meh">second macro</span></td></tr>
+          <tr><td>Long press (one or both buds)</td><td>HFP <code>AT+BVRA</code>, the "start voice assistant" command. Mac opens Siri; Android fires <code>VOICE_COMMAND</code></td><td><span class="pill go">Android trigger (verified)</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="caption">The earbud mic isn't exposed on macOS at all. On a phone it is, but opening it switches the buds from A2DP stereo to HFP mono (8–16 kHz), so music quality drops for as long as the mic is open.</p>
+  </section>
+
+  <section>
+    <span class="eyebrow">2 · Measured round trip</span>
+    <h2>Where the time goes</h2>
+    <div class="lat" role="img" aria-label="Timeline: token 0.5 s, websocket 0.1 s, setup 1.7 s hidden by buffering while the user talks, first audio 0.7 s after the last word">
+      <div class="track">
+        <div class="seg tok" style="left:0;width:7%">token</div>
+        <div class="seg ws" style="left:7%;width:2%"></div>
+        <div class="seg setup" style="left:9%;width:24%">setup (hidden)</div>
+        <div class="seg talk" style="left:9%;width:58%;background:transparent;border:0;justify-content:flex-end;padding-right:10px">you talk, mic is already buffering</div>
+        <div class="seg wait" style="left:67%;width:10%">0.7 s</div>
+        <div class="seg reply" style="left:77%;width:23%">Omi speaks</div>
+      </div>
+      <div class="axis"><span>tap</span><span>+0.5 s token</span><span>+2.3 s ready</span><span>last word</span><span>first audio</span></div>
+      <p class="caption">From the real-mic run: token <span class="m">+501 ms</span>, socket <span class="m">+613 ms</span>, session ready <span class="m">+2,303 ms</span>; <span class="m">2.1 s</span> of speech captured during setup was flushed, so nothing was lost; first audio <span class="m">675 ms</span> after the last transcribed word. The scripted run measured <span class="m">1,499 ms</span> from true end of speech, which includes the 600 ms silence window; that window is the next thing to cut.</p>
+    </div>
+  </section>
+
+  <section>
+    <span class="eyebrow">3 · First principles</span>
+    <h2>What has to be true for this to feel magic</h2>
+    <div class="principles">
+      <div class="principle"><span class="fact">The buds are dumb I/O</span><h3>The brain lives on the host</h3><p>No SDK and no firmware access. Every smart thing happens on the phone or Mac plus the backend. "Smarter earbuds" really means a host that listens for earbud signals.</p></div>
+      <div class="principle"><span class="fact">HFP costs music quality</span><h3>Borrow the host's mic</h3><p>On the Mac, use the laptop mic and keep the buds on A2DP for crisp audio. On a phone, open HFP only for the conversation and pause music meanwhile, the way a call does.</p></div>
+      <div class="principle"><span class="fact">Tap is 100% reliable, wake word isn't</span><h3>Tap first, wake word opt-in</h3><p>"hi omisaur" means a mic that is always on: battery, false wakes, privacy. Run it on the host mic (Mac or a phone on the desk) and never on the earbud mic.</p></div>
+      <div class="principle"><span class="fact">Past ~800 ms people talk over you</span><h3>Make silence impossible</h3><p>Chirp the instant you tap and open the mic before the network. Play a tiny thinking "chomp" while tools run, and keep answers to one or two sentences.</p></div>
+    </div>
+  </section>
+
+  <section>
+    <span class="eyebrow">4 · Architecture (built today)</span>
+    <h2>Tap → host → Gemini Live, with the key kept on the server</h2>
+    <div class="diagram">
+      <svg viewBox="0 0 760 270" aria-label="Architecture diagram">
+        <defs><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z"/></marker></defs>
+        <rect class="box" x="10" y="90" width="150" height="90" rx="10"/>
+        <text class="t" x="24" y="118">Airdopes</text>
+        <text class="s" x="24" y="140">tap → AVRCP / BVRA</text>
+        <text class="s" x="24" y="158">A2DP stereo out</text>
+
+        <rect class="box hot" x="250" y="70" width="210" height="130" rx="10"/>
+        <text class="t" x="264" y="98">omi-ear (host)</text>
+        <text class="s" x="264" y="120">Now-Playing gesture hook</text>
+        <text class="s" x="264" y="138">host mic → 16 kHz PCM</text>
+        <text class="s" x="264" y="156">pre-buffer · earcons</text>
+        <text class="s" x="264" y="174">24 kHz playback · tools</text>
+
+        <rect class="box" x="560" y="20" width="190" height="80" rx="10"/>
+        <text class="t" x="574" y="48">omi server (Bun)</text>
+        <text class="s" x="574" y="68">mints 1-use token</text>
+        <text class="s" x="574" y="85">locks persona + tools</text>
+
+        <rect class="box" x="560" y="170" width="190" height="80" rx="10"/>
+        <text class="t" x="574" y="198">Gemini 3.8 Live</text>
+        <text class="s" x="574" y="218">audio in/out · VAD</text>
+        <text class="s" x="574" y="235">barge-in · tool calls</text>
+
+        <path class="a g" d="M160,120 L246,120"/><text class="al" x="168" y="112">tap</text>
+        <path class="a" d="M250,160 L164,160"/><text class="al" x="178" y="176">voice</text>
+        <path class="a" d="M460,95 L556,62"/><text class="al" x="470" y="70">POST /token</text>
+        <path class="a g" d="M460,170 L556,205"/><path class="a g" d="M556,222 L460,188"/><text class="al" x="474" y="222">WebSocket</text>
+        <path class="a" d="M655,100 L655,166"/><text class="al" x="662" y="138">/tools/*</text>
+      </svg>
+    </div>
+    <p class="caption">Files: <code>earbuds/server/server.ts</code> (token + memory tool), <code>earbuds/client/omi-ear.swift</code> (Mac client), <code>earbuds/probe/</code> (tap probes and logs). Model and voice: <code>gemini-3.8-live</code> · Puck.</p>
+  </section>
+
+  <section>
+    <span class="eyebrow">5 · Ways to wake Omi</span>
+    <h2>Trigger matrix</h2>
+    <div class="tablewrap">
+      <table>
+        <thead><tr><th>Trigger</th><th>Mac</th><th>Android</th><th>iPhone</th></tr></thead>
+        <tbody>
+          <tr><td>Triple-tap (AVRCP)</td><td><span class="pill go">works today</span></td><td><span class="pill go">MediaSession</span> but stolen by whatever app last played audio</td><td><span class="pill meh">only while Omi is Now Playing</span></td></tr>
+          <tr><td>Long-press (BVRA)</td><td><span class="pill no">opens Siri</span></td><td><span class="pill go">works</span> pick Omi Ear → Always once; the buds must not also be connected to the Mac, which takes it</td><td><span class="pill no">always Siri</span></td></tr>
+          <tr><td>"hi omisaur"</td><td><span class="pill go">laptop mic</span> sherpa-onnx or openWakeWord</td><td><span class="pill meh">phone mic, foreground service</span>, OEM killers</td><td><span class="pill no">no background mic</span></td></tr>
+          <tr><td>Hotkey / signal</td><td><span class="pill go">works today</span> <code>kill -USR1</code></td><td>notification tile</td><td>Action button → Shortcut</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="caption">Porcupine's free tier ended 30 Jun 2026, so a custom wake word means open-source sherpa-onnx (open-vocabulary, no training) or openWakeWord (train on synthetic voices, including "-sor" and "-saar" pronunciations).</p>
+  </section>
+
+  <section>
+    <span class="eyebrow">6 · Ideation board</span>
+    <h2>What Omi does once it's in your ear</h2>
+    <div class="board">
+      <div class="lane">
+        <header><h3>Daily core</h3><p>Narrow, frequent jobs. Plaud won this way, Friend lost the other way.</p></header>
+        <div class="ideas">
+          <article class="idea pick"><h3>Ask anything, in Hinglish</h3><p>One or two sentence answers, mirroring the language you speak. boAt's own Gemini buds launched English-only.</p><span class="say">"Omi, 250 grams mein kitne ounce?"</span><footer><span class="pill go">done</span></footer></article>
+          <article class="idea pick"><h3>Pocket memory</h3><p>"Remember…" and "what did I say about…", stored on the server. Later: sqlite plus a nightly digest.</p><span class="say">"Remember bike service is due Dec 5."</span><footer><span class="pill go">tool works</span></footer></article>
+          <article class="idea"><h3>Walk-and-think journal</h3><p>A triple-tap opens a 5-minute ramble. Omi files it as a dated note with three bullet points and one question back to you.</p><footer><span class="pill meh">1 day</span></footer></article>
+          <article class="idea"><h3>Live translate</h3><p><code>gemini-3.5-live-translate-preview</code> is enabled on the key. Hold the phone toward a trader and hear English in your buds.</p><footer><span class="pill meh">1–2 days</span></footer></article>
+        </div>
+      </div>
+      <div class="lane">
+        <header><h3>Built for omi specifically</h3><p>Things no generic earbud assistant can do, because they plug into your own systems.</p></header>
+        <div class="ideas">
+          <article class="idea pick"><h3>Claude Code in your ear</h3><p>Hooks speak "tests passed" or "needs your OK" through the buds. Answer with a tap or a sentence while you're away from the desk.</p><span class="say">"Omi, what's the agent stuck on?"</span><footer><span class="pill meh">2 days</span></footer></article>
+          <article class="idea"><h3>Mandi pulse</h3><p>Read-only function tools on the mandiplus backend: today's collections, pending udhaar, which truck is late.</p><span class="say">"Aaj ka collection kitna hua?"</span><footer><span class="pill meh">2–3 days</span></footer></article>
+          <article class="idea"><h3>GATE DA walking quiz</h3><p>Spaced-repetition questions read aloud. Answer out loud and Omi grades and schedules the next review.</p><footer><span class="pill meh">2 days</span></footer></article>
+          <article class="idea"><h3>munching, but audible</h3><p>The same dino that lives in your menu bar now speaks: "battery at 18%, plug in before the call."</p><footer><span class="pill meh">half a day</span></footer></article>
+        </div>
+      </div>
+      <div class="lane">
+        <header><h3>Lateral swings</h3><p>Odd ideas worth a weekend spike.</p></header>
+        <div class="ideas">
+          <article class="idea"><h3>Tap Morse</h3><p>Omi owns Now Playing and forwards normal taps to Spotify, so it can decode rhythms. Two quick single taps = "repeat that", a long pause then a tap = "skip".</p></article>
+          <article class="idea"><h3>Dino sound design</h3><p>No robotic beeps: a chirp means listening, a tiny chomp means thinking (it's munching after all), a yawn means session closed.</p></article>
+          <article class="idea"><h3>Two buds, one Omi</h3><p>Two people on one Live session to plan a trip or settle a bet. Cross-brand audio sharing doesn't exist yet.</p></article>
+          <article class="idea"><h3>"What did they just say?"</h3><p>On the Mac, a rolling 30-second buffer of the laptop mic, kept in memory only. One tap replays and summarises the moment you zoned out.</p></article>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <span class="eyebrow">7 · Roadmap</span>
+    <h2>Order of work</h2>
+    <div class="phases">
+      <div class="phase done"><span class="eyebrow">Phase 0 · today</span><h3>Mac proof</h3><ul><li>Tap probe and measured gesture map</li><li>Bun token server with persona, tools and memory locked server-side</li><li>Swift client: triple-tap, pre-buffered mic, earcons, barge-in, tool calls</li></ul></div>
+      <div class="phase"><span class="eyebrow">Phase 1 · this week</span><h3>Make it snappy and resident</h3><ul><li>Client-side end-of-speech detection plus <code>audioStreamEnd</code> (−400 to −600 ms)</li><li>Pre-minted rolling token (−0.4 s)</li><li>Pause and resume music around a session</li><li>Fold into the munching menu-bar app; Omi becomes one dino</li><li>Opt-in "hi omisaur" on the laptop mic via sherpa-onnx</li></ul></div>
+      <div class="phase done"><span class="eyebrow">Phase 2 · built 16 Nov</span><h3>Android app on the OPPO K12x</h3><ul><li>Long-press a bud → Omi, through the earbud mic</li><li>Tools: web search (Google grounding), news, weather, timers, reminders, alarms, daily brief, battery, memory</li><li>Reminders and timers fire as Omi speaking in your ear, queued until Omi stops talking</li><li>Fixes: room chatter, parallel tool calls, stalled Wi-Fi connects, stuck sessions</li></ul></div>
+      <div class="phase"><span class="eyebrow">Phase 3</span><h3>Deploy and plug in tools</h3><ul><li>Server on Render next to mandi, device secret, sqlite memory</li><li>Tools: Claude Code hooks, mandi read-only reports, GATE deck, calendar</li><li>A separate billed project for Google Search grounding (see gotchas)</li></ul></div>
+    </div>
+  </section>
+
+  <section>
+    <span class="eyebrow">8 · Gotchas found while debugging</span>
+    <h2>Things that bit</h2>
+    <ul class="plain">
+      <li><strong>Search grounding is out of quota</strong> on the mandiplus key: any Live session with <code>googleSearch</code> closes with <code>1011</code>. Plain Live, function tools and transcription all work. Search is behind <code>OMI_GOOGLE_SEARCH=1</code> until a billed key exists.</li>
+      <li><strong>Gesture capture follows Now Playing.</strong> If Spotify starts playing, it takes the taps. The fix is the proxy idea: Omi stays Now Playing and forwards normal taps to the music app.</li>
+      <li><strong>Mac hides the earbud mic</strong> (0 input channels), which works in our favour: no HFP, so audio stays crisp.</li>
+      <li><strong>The workspace shell blocks <code>curl</code> and <code>node</code>,</strong> so the backend and tests use Bun.</li>
+      <li><strong>The 600 ms server silence window</strong> is the biggest remaining latency cost. Client-side end-of-speech detection removes most of it.</li>
+    </ul>
+  </section>
+
+  <section>
+    <span class="eyebrow">Run it</span>
+    <h2>Two terminals</h2>
+<pre>cd ~/products/aear/server &amp;&amp; bun server.ts
+cd ~/products/aear/client &amp;&amp; ./omi-ear --gesture previousTrack
+# left triple-tap (or Enter) → talk → Omi answers; tap again to stop</pre>
+  </section>
+</main>

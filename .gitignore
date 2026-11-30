@@ -1,0 +1,19 @@
+# secrets
+.env
+.env.*
+.omi-device-secret
+*.keystore
+# build + deps
+node_modules/
+android/.gradle/
+android/build/
+android/app/build/
+android/local.properties
+.DS_Store
+# runtime data + logs
+server/data/
+server/device-art/
+*.log
+lab/text/results-*.json
+keystore.properties
+.vercel

@@ -1,0 +1,221 @@
+<title>Earbuds Intelligence</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+/* Decision board: one reading column, verdict-first sections, mono pills for licenses/verdicts */
+:root {
+  --bg: #F4F4F0;
+  --surface: #FFFFFF;
+  --ink: #16181C;
+  --muted: #61676E;
+  --line: #DDDED8;
+  --accent: #B4530A;        /* launch-plan amber */
+  --accent-soft: #F6E7D8;
+  --go: #20704B;
+  --go-soft: #DFEEE5;
+  --stop: #AC3430;
+  --stop-soft: #F4E0DE;
+  --font-display: "Bricolage Grotesque", "Avenir Next", system-ui, sans-serif;
+  --font-body: "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, "SF Mono", Menlo, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #121311; --surface: #1B1D1A; --ink: #E8E8E3; --muted: #9BA09A; --line: #2E302C;
+    --accent: #E08A3C; --accent-soft: #332413; --go: #6CC296; --go-soft: #1A2B21; --stop: #E07B74; --stop-soft: #33201E;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #121311; --surface: #1B1D1A; --ink: #E8E8E3; --muted: #9BA09A; --line: #2E302C;
+  --accent: #E08A3C; --accent-soft: #332413; --go: #6CC296; --go-soft: #1A2B21; --stop: #E07B74; --stop-soft: #33201E;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+body {
+  background: var(--bg); color: var(--ink); font: 15.5px/1.6 var(--font-body);
+  padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px));
+  padding-block: 40px 80px;
+}
+main { max-width: 800px; margin: 0 auto; display: flex; flex-direction: column; gap: 54px; }
+h1, h2, h3 { font-family: var(--font-display); text-wrap: balance; margin: 0; line-height: 1.12; }
+h1 { font-size: clamp(2.2rem, 6vw, 3.1rem); font-weight: 700; letter-spacing: -0.02em; }
+h2 { font-size: 1.5rem; font-weight: 700; }
+h3 { font-size: 1.05rem; font-weight: 700; }
+p { margin: 0; max-width: 68ch; }
+section { display: flex; flex-direction: column; gap: 16px; }
+.eyebrow { font: 500 0.74rem/1 var(--font-mono); letter-spacing: 0.09em; text-transform: uppercase; color: var(--muted); }
+.lede { font-size: 1.1rem; color: var(--muted); }
+.lede strong { color: var(--ink); }
+code { font-family: var(--font-mono); font-size: 0.88em; }
+a { color: var(--accent); text-decoration-thickness: 1px; }
+.pill { display: inline-block; font: 500 0.72rem/1 var(--font-mono); padding: 4px 8px; border-radius: 6px; white-space: nowrap; }
+.pill.go { background: var(--go-soft); color: var(--go); }
+.pill.no { background: var(--stop-soft); color: var(--stop); }
+.pill.amber { background: var(--accent-soft); color: var(--accent); }
+.tablewrap { overflow-x: auto; border: 1px solid var(--line); border-radius: 10px; background: var(--surface); }
+table { border-collapse: collapse; width: 100%; min-width: 620px; font-size: 0.92rem; }
+th, td { text-align: left; padding: 10px 13px; border-bottom: 1px solid var(--line); vertical-align: top; }
+th { font: 500 0.71rem/1.2 var(--font-mono); text-transform: uppercase; letter-spacing: 0.07em; color: var(--muted); background: var(--bg); }
+tr:last-child td { border-bottom: 0; }
+td .sub { display: block; font-size: 0.8rem; color: var(--muted); margin-top: 2px; }
+.cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 13px; }
+.card { display: flex; flex-direction: column; gap: 7px; padding: 15px 16px; background: var(--surface); border: 1px solid var(--line); border-radius: 10px; min-width: 0; }
+.card.hot { border-color: var(--accent); box-shadow: inset 0 0 0 1px var(--accent); }
+.card p { font-size: 0.9rem; color: var(--muted); }
+.card .meta { font: 500 0.75rem/1.4 var(--font-mono); color: var(--muted); }
+.card footer { margin-top: auto; padding-top: 5px; display: flex; gap: 6px; flex-wrap: wrap; }
+.funnel { counter-reset: s; display: flex; flex-direction: column; border-left: 2px solid var(--line); margin-left: 7px; }
+.fstep { position: relative; padding: 0 0 20px 24px; display: flex; flex-direction: column; gap: 4px; }
+.fstep::before {
+  counter-increment: s; content: counter(s);
+  position: absolute; left: -13px; top: 0; width: 24px; height: 24px; border-radius: 50%;
+  background: var(--accent); color: var(--surface); font: 700 0.78rem/24px var(--font-mono); text-align: center;
+}
+.fstep p { font-size: 0.93rem; color: var(--muted); }
+.callout { border: 1px solid var(--line); border-left: 4px solid var(--accent); background: var(--surface); border-radius: 8px; padding: 14px 16px; font-size: 0.95rem; }
+.callout.red { border-left-color: var(--stop); }
+ul.plain { margin: 0; padding-left: 18px; display: flex; flex-direction: column; gap: 7px; max-width: 72ch; }
+ul.plain li::marker { color: var(--accent); }
+.caption { font-size: 0.85rem; color: var(--muted); }
+@media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }
+</style>
+
+<main>
+  <header style="display:flex;flex-direction:column;gap:14px">
+    <span class="eyebrow">omi ear → open source · landscape review · 17 Nov 2026</span>
+    <h1>Earbuds Intelligence</h1>
+    <p class="lede">Two deep research passes over the open-source landscape and the distribution reality. Headline: <strong>the "any cheap buds → full AI agent" niche is empty</strong>, our Kotlin screen agent is the piece nobody has shipped under a permissive license, and the things we hand-rolled (images, memory, wake word) all have better off-the-shelf replacements.</p>
+  </header>
+
+  <section>
+    <span class="eyebrow">1 · Is it already done?</span>
+    <h2>No one owns this. Four players circle it.</h2>
+    <div class="cards">
+      <div class="card"><h3>boAt Crest AI</h3><p>Gemini assistant, but only on new boAt models, English-only at launch. Validates demand; locked to one brand's new SKUs.</p><footer><span class="pill amber">closest threat</span></footer></div>
+      <div class="card"><h3>BasedHardware Omi</h3><p>14k★ MIT pendant with a phone-only mode and a real plugin ecosystem. Memory-first, not action-first; Flutter+FastAPI. Owns the "Omi" name (USPTO filing, funded).</p><footer><span class="pill amber">name clash</span></footer></div>
+      <div class="card"><h3>OEM pairings</h3><p>Nothing↔ChatGPT, Galaxy/Pixel/Sony↔Gemini Live. All require specific premium buds; the assistant is a dumb session, no phone actions.</p><footer><span class="pill go">our wedge</span></footer></div>
+      <div class="card"><h3>Buddie / Bee / iyO</h3><p>Buddie needs its own Jieli hardware, stale, license unclear. Bee sold to Amazon. iyO is $599 hardware. All hardware plays.</p><footer><span class="pill go">not software</span></footer></div>
+    </div>
+    <div class="callout">Positioning writes itself: <strong>"Works with the buds you already own."</strong> 420M TWS units sold in 2025; boAt alone leads India 14 years running — and every one of those earbuds already sends the long-press signal we catch.</div>
+  </section>
+
+  <section>
+    <span class="eyebrow">2 · The incumbent on the same button</span>
+    <h2>Gemini already answers the long-press</h2>
+    <p>Google shut Assistant down in September 2026, so on every current Android the long-press <em>is</em> Gemini: free, zero setup, backed by Google's apps. Any honest checklist starts there. The pattern below: <strong>Gemini owns the basics</strong> (though reliability regressed vs old Assistant and most device actions require its activity logging ON), <strong>and is structurally locked out of the advanced tier</strong> — its agentic app control is Pixel 10 / Galaxy S26, US + Korea only, ~5 curated-app tasks a day, and there is no way for anyone to add a custom tool to it.</p>
+    <div class="tablewrap">
+      <table>
+        <thead><tr><th>Action</th><th>Gemini (default assistant)</th><th>Omi Ear</th></tr></thead>
+        <tbody>
+          <tr><th colspan="3">Trigger &amp; session</th></tr>
+          <tr><td>Long-press on any-brand cheap buds</td><td><span class="pill go">yes</span><span class="sub">it's the default assistant</span></td><td><span class="pill go">yes · verified</span><span class="sub">after one-time role pick</span></td></tr>
+          <tr><td>Answers through the earbud mic</td><td><span class="pill amber">varies</span><span class="sub">often phone mic; "Hey Google" needs unlocked phone on most buds</span></td><td><span class="pill go">yes · verified</span><span class="sub">SCO routed on the OPPO</span></td></tr>
+          <tr><td>Works with screen locked</td><td><span class="pill amber">partial</span><span class="sub">lockscreen toggle; personal results demand unlock — top complaint</span></td><td><span class="pill amber">untested</span><span class="sub">built for it; not yet verified</span></td></tr>
+          <tr><td>Hindi / Hinglish voice</td><td><span class="pill go">25+ Indian languages</span><span class="sub">code-mixing quality unproven</span></td><td><span class="pill go">yes</span><span class="sub">same Gemini models; Hinglish persona tested</span></td></tr>
+          <tr><th colspan="3">Basics</th></tr>
+          <tr><td>Timers &amp; alarms</td><td><span class="pill go">yes</span><span class="sub">reliability complaints post-migration</span></td><td><span class="pill go">yes · verified</span><span class="sub">and Omi speaks it in your ear</span></td></tr>
+          <tr><td>Reminders</td><td><span class="pill amber">via Google Tasks</span><span class="sub">notification only; frequent complaints</span></td><td><span class="pill go">yes · verified</span><span class="sub">spoken at the time, snooze by voice</span></td></tr>
+          <tr><td>Weather · news · web answers</td><td><span class="pill go">yes</span></td><td><span class="pill go">yes · verified</span><span class="sub">Google-grounded search</span></td></tr>
+          <tr><td>Calls, with "which Soham?"</td><td><span class="pill go">yes</span></td><td><span class="pill go">yes · verified</span></td></tr>
+          <tr><td>SMS / WhatsApp message</td><td><span class="pill go">SMS yes</span><span class="sub">WhatsApp: text only, unlocked, can't read chats</span></td><td><span class="pill go">yes · verified</span><span class="sub">confirm-by-voice; WhatsApp opens ready to send</span></td></tr>
+          <tr><td>Flashlight · volume · open apps · navigate</td><td><span class="pill go">yes</span></td><td><span class="pill go">yes · verified</span></td></tr>
+          <tr><th colspan="3">Mid</th></tr>
+          <tr><td>Play a specific song</td><td><span class="pill amber">gated</span><span class="sub">exact track on Spotify needs Premium; YT Music background needs Premium</span></td><td><span class="pill go">yes · verified</span><span class="sub">YouTube autoplay via direct video link</span></td></tr>
+          <tr><td>"What did I miss?" (notifications)</td><td><span class="pill no">no</span><span class="sub">summaries are Pixel-only</span></td><td><span class="pill go">yes · verified</span><span class="sub">skips OTPs aloud</span></td></tr>
+          <tr><td>Earbud battery by voice</td><td><span class="pill no">no</span></td><td><span class="pill go">yes · verified</span></td></tr>
+          <tr><td>Gmail · Drive · Google Docs</td><td><span class="pill go">yes, free</span><span class="sub">native Connected Apps</span></td><td><span class="pill no">not built</span><span class="sub">honest Gemini win</span></td></tr>
+          <tr><td>Smart home</td><td><span class="pill go">Google Home</span></td><td><span class="pill no">not built</span><span class="sub">Home Assistant tool possible later</span></td></tr>
+          <tr><td>Cross-session memory</td><td><span class="pill go">yes, free</span><span class="sub">deeper Personal Intelligence paid-first in India</span></td><td><span class="pill go">yes · verified</span><span class="sub">30-min replay today; mem0 next</span></td></tr>
+          <tr><td>Spoken daily brief in your ear</td><td><span class="pill no">no</span></td><td><span class="pill amber">built</span><span class="sub">not yet fired end-to-end</span></td></tr>
+          <tr><th colspan="3">Advanced — where the wedge is</th></tr>
+          <tr><td>Operate arbitrary apps ("add paneer tikka on Swiggy")</td><td><span class="pill no">not in India</span><span class="sub">Pixel 10 / S26, US+KR, curated apps, ~5 tasks/day</span></td><td><span class="pill amber">built · awaiting toggle</span><span class="sub">any app, ~2 s/step, asks before pay/send, banking blocked</span></td></tr>
+          <tr><td>Proactive events spoken in-ear (timer, reminder, brief)</td><td><span class="pill no">no</span><span class="sub">notifications ring the phone</span></td><td><span class="pill go">yes · verified</span></td></tr>
+          <tr><td>Your own tools &amp; APIs (mandi data, Claude Code, webhooks)</td><td><span class="pill no">structurally no</span><span class="sub">no SDK, no webhooks, partnerships only</span></td><td><span class="pill go">yes</span><span class="sub">add a tool = one function in tools.ts</span></td></tr>
+          <tr><td>Pick / swap the model, BYO key, self-host</td><td><span class="pill no">no</span></td><td><span class="pill go">yes</span></td></tr>
+          <tr><td>Privacy: works without activity logging</td><td><span class="pill no">no</span><span class="sub">Utilities require Gemini Apps Activity ON</span></td><td><span class="pill go">yes</span><span class="sub">your server, your logs</span></td></tr>
+          <tr><td>Custom wake word ("hi omisaur")</td><td><span class="pill no">"Hey Google" only</span></td><td><span class="pill amber">planned</span><span class="sub">sherpa-onnx</span></td></tr>
+          <tr><td>Custom persona &amp; voice character</td><td><span class="pill amber">stock voices</span></td><td><span class="pill go">yes</span><span class="sub">Omi the dino lives here</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="caption">"verified" = exercised on the OPPO K12x this week. Gemini column from Nov 2026 sources; its agentic quota (~5/day) is single-source.</p>
+    <div class="callout">The honest pitch, one line: <strong>on the basics Omi matches Gemini and beats it in your ear (reminders spoken, not rung); everything in the advanced tier — app control in India, your own tools, privacy, hackability — Gemini cannot structurally offer.</strong> That's the README's comparison table, verbatim.</div>
+  </section>
+
+  <section>
+    <span class="eyebrow">3 · Component by component</span>
+    <h2>Adopt, copy, or keep</h2>
+    <div class="tablewrap">
+      <table>
+        <thead><tr><th>Our component</th><th>Best existing OSS</th><th>Verdict</th></tr></thead>
+        <tbody>
+          <tr><td>Long-press → assistant entry<span class="sub">BVRA → VOICE_COMMAND / ASSIST role</span></td><td>SpeakGPT (Apache) does the same; Dicio (GPL) too</td><td><span class="pill go">keep ours</span><span class="sub">already best practice</span></td></tr>
+          <tr><td>Screen agent (Kotlin a11y + Flash-Lite)</td><td>droidrun-portal is AGPL, Blurr non-commercial, mobclaw tiny</td><td><span class="pill amber">keep — it's the headline</span><span class="sub">no permissive Kotlin agent exists</span></td></tr>
+          <tr><td>Earbud product images<span class="sub">Bing scrape + white knockout</span></td><td>Google Fast Pair metadata API (<code>nearbydevices-pa…/v1/device/{modelId}</code>, verified live, needs own GCP key)</td><td><span class="pill go">replace</span><span class="sub">official images; keep scrape as fallback</span></td></tr>
+          <tr><td>Conversation memory<span class="sub">raw turn replay</span></td><td>mem0 (Apache, 69k★, TS SDK fits Bun)</td><td><span class="pill go">wrap</span><span class="sub">facts in mem0, replay stays</span></td></tr>
+          <tr><td>Wake word "hi omisaur"</td><td>sherpa-onnx KWS (Apache, Kotlin API, active)</td><td><span class="pill go">adopt</span><span class="sub">oWW pretrained models are CC-NC</span></td></tr>
+          <tr><td>Tool / skill layer (Bun)</td><td>Leon's two-tier skill model (MIT), OVOS plugin taxonomy (Apache)</td><td><span class="pill go">copy patterns</span></td></tr>
+          <tr><td>Agent prompts / action space</td><td>Mobile-Agent, Open-AutoGLM (MIT/Apache)</td><td><span class="pill go">mine prompts</span></td></tr>
+          <tr><td>Bud battery / model detection</td><td>CAPod, LibrePods, GalaxyBudsClient — all GPL</td><td><span class="pill amber">re-implement from protocol docs</span></td></tr>
+          <tr><td>Self-hosted STT/TTS option</td><td>Wyoming protocol (MIT) → Piper, faster-whisper, HA satellites</td><td><span class="pill go">optional backend mode</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="callout red"><strong>License tripwires</strong> for an MIT repo: no code from droidrun-portal (AGPL), Blurr (non-commercial), OpenOmniBot (AGPL+NC), openWakeWord's pretrained models (CC BY-NC-SA), or anything GPL (Dicio, KeyMapper, CAPod, LibrePods, GalaxyBudsClient). Patterns and protocol knowledge only.</div>
+  </section>
+
+  <section>
+    <span class="eyebrow">4 · The adoption wall</span>
+    <h2>Two findings that change the product</h2>
+    <ul class="plain">
+      <li><strong>Play Store is closed to the agent.</strong> Play's accessibility policy (enforced Jan 2026) explicitly bars apps that "autonomously initiate, plan, and execute actions." The full app can't be listed. But installs that come <em>through a store app</em> (IzzyOnDroid via Obtainium/F-Droid client, Indus Appstore) skip Android's "Restricted settings" wall that raw APK downloads hit — so the store channel matters twice.</li>
+      <li><strong>BYOK kills the funnel.</strong> Every open-source AI app that asks normal users for an API key loses them; Gemini's free tier is shrinking and the Live API may be paid-only on free projects. "Download → connect buds → it talks" needs a hosted default: our proxy mints tokens, capped minutes per day, no sign-up. A pasted Gemini key (one Settings field, already built) removes the cap for power users.</li>
+    </ul>
+  </section>
+
+  <section>
+    <span class="eyebrow">5 · The five-minute funnel</span>
+    <h2>Non-dev, no laptop, no keys</h2>
+    <div class="funnel">
+      <div class="fstep"><h3>Install from a store</h3><p>Indus Appstore (India, phone-number login) + IzzyOnDroid/Obtainium (OSS crowd) + GitHub APK as fallback with an illustrated "Allow restricted settings" rescue page per OEM.</p></div>
+      <div class="fstep"><h3>Buds auto-detected</h3><p>App reads the already-paired buds, shows their real product image (Fast Pair lookup), says "Press and hold your earbud now" — green check when the trigger lands.</p></div>
+      <div class="fstep"><h3>First words in &lt;60 s</h3><p>Hosted free tier by default: anonymous device token → our proxy → Gemini Live. No key, no account. The cap (say 15 min/day) is announced by Omi herself when near.</p></div>
+      <div class="fstep"><h3>Permission wizard, one per screen</h3><p>Mic → notifications → contacts/calls (optional) → calendar (optional) → "App Control" last, clearly optional, with the ColorOS/MIUI restricted-settings walkthrough and autostart/battery deep links (AutoStarter lib + dontkillmyapp pages).</p></div>
+      <div class="fstep"><h3>Power-user unlock</h3><p>Settings → paste your own Gemini key (deep link to AI Studio, clipboard auto-detect, whitespace trim) → unlimited and free for us. Hosted unlimited (~₹99–199/mo) funds the project, Nabu-Casa style.</p></div>
+    </div>
+    <p class="caption">The one blocker for all of this: the backend still runs on the Mac. Deploying it (Render, next to mandi) is now the critical path — nothing above works without it.</p>
+  </section>
+
+  <section>
+    <span class="eyebrow">6 · Name</span>
+    <h2>"Omi" can't lead</h2>
+    <p>BasedHardware has a pending USPTO trademark on <strong>OMI</strong> in wearables + AI software, a funded device, and a 14k★ repo of the same name. The dino stays Omi — the voice in your ear, the personality. The product and repo need their own name. <strong>"Earbuds Intelligence"</strong> works as the descriptor/tagline and is unclaimed; short candidates to sit above it: <code>HeyBuds</code>, <code>AnyBuds</code>, <code>BudSpeak</code>, <code>Kaanphool</code>. A shallow app-store check found EarAI/BudsAI/HeyBuds free, but run a real trademark search before launch.</p>
+  </section>
+
+  <section>
+    <span class="eyebrow">7 · What the repo leads with</span>
+    <h2>Open-source moat</h2>
+    <div class="cards">
+      <div class="card hot"><h3>The Kotlin screen agent</h3><p>No MIT/Apache Kotlin accessibility agent exists — DroidRun deliberately keeps theirs AGPL. Ours, ~2 s/step, with the safety gate (ask before pay/send, banking blocklist), is the star of the README.</p><footer><span class="pill amber">headline</span></footer></div>
+      <div class="card"><h3>Buds compatibility table</h3><p>"Works with: Airdopes ✅ long-press · realme ✅ · JBL ⚠️" — PR-driven, like openWakeWord's community models. The contribution funnel for non-coders.</p></div>
+      <div class="card"><h3>30-second demo video</h3><p>Every repo that took off (Omi, DroidRun) opens with one. Ours: long-press → "add paneer tikka on Swiggy" → Omi asks the total → done.</p></div>
+      <div class="card"><h3>Expected first issues</h3><p>iOS port, fully local models (Whisper + small LLM), "does my audio leave the phone?", Hindi/Hinglish, per-bud quirks. Answer privacy + Hinglish in the README from day one.</p></div>
+    </div>
+  </section>
+
+  <section>
+    <span class="eyebrow">8 · Build order</span>
+    <h2>From here to a repo people can install</h2>
+    <ul class="plain">
+      <li><strong>Deploy the backend</strong> (Render) + device-token auth and per-device caps — unblocks everything.</li>
+      <li><strong>Fast Pair images:</strong> own GCP key for the Nearby endpoint, model-ID lookup on pairing, Bing scrape demoted to fallback. Publish the collected id→image mapping as its own small repo (nobody has one public — free goodwill).</li>
+      <li><strong>Onboarding wizard</strong> (the five-step funnel above) + per-OEM restricted-settings pages.</li>
+      <li><strong>mem0 + sherpa-onnx</strong> swaps behind the existing interfaces.</li>
+      <li><strong>Repo surgery:</strong> MIT license, secrets → env, name change, README with demo video + compatibility table, Discord, good-first-issues (bud mappings, Indic languages).</li>
+      <li><strong>Launch:</strong> GitHub Releases + IzzyOnDroid same week; Indus application in parallel; HN/Product Hunt with the demo video.</li>
+    </ul>
+  </section>
+</main>

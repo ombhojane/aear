@@ -1,0 +1,394 @@
+{
+  "whisper-1": [
+    {
+      "id": "en-timer",
+      "ref": "Set a timer for ten minutes for the pasta.",
+      "text": "Set a timer for 10 minutes for the pasta.",
+      "ms": 4647
+    },
+    {
+      "id": "en-call",
+      "ref": "Call Soham.",
+      "text": "Call Soham.",
+      "ms": 3588
+    },
+    {
+      "id": "en-weather",
+      "ref": "What's the weather in Mumbai today?",
+      "text": "What's the weather in Mumbai today?",
+      "ms": 2662
+    },
+    {
+      "id": "en-play",
+      "ref": "Play A Thousand Years on YouTube.",
+      "text": "Play A Thousand Years on YouTube.",
+      "ms": 2153
+    },
+    {
+      "id": "en-remind",
+      "ref": "Remind me at seven thirty p m to call mom.",
+      "text": "Remind me at 7.30 p.m. to call mom.",
+      "ms": 2603
+    },
+    {
+      "id": "en-torch",
+      "ref": "Turn on the flashlight.",
+      "text": "Turn on the flashlight.",
+      "ms": 2075
+    },
+    {
+      "id": "en-search",
+      "ref": "Who won the last IPL final?",
+      "text": "Who won the last IPL final?",
+      "ms": 1931
+    },
+    {
+      "id": "en-whatsapp",
+      "ref": "Send a WhatsApp message to Pappa saying I'll be late tonight.",
+      "text": "Send a WhatsApp message to Papa saying, I'll be late tonight.",
+      "ms": 871
+    },
+    {
+      "id": "hi-timer",
+      "ref": "दस मिनट का टाइमर लगा दो",
+      "text": "दस मिनत का टाइमर लगादो",
+      "ms": 1675
+    },
+    {
+      "id": "hi-call",
+      "ref": "सोहम को कॉल करो",
+      "text": "So humko call karo.",
+      "ms": 1748
+    },
+    {
+      "id": "hi-weather",
+      "ref": "आज मुंबई का मौसम कैसा है",
+      "text": "आज मुंबई का मौसम कैसा है?",
+      "ms": 1800
+    },
+    {
+      "id": "hx-play",
+      "ref": "Arijit Singh के गाने बजाओ",
+      "text": "अरेजीत सिंग्ग के गाने बजाओ",
+      "ms": 2756
+    },
+    {
+      "id": "hx-alarm",
+      "ref": "कल सुबह सात बजे का alarm लगा दो",
+      "text": "कल सुबह साथ बजे का अलार्म लगा दो.",
+      "ms": 1336
+    },
+    {
+      "id": "hx-msg",
+      "ref": "मम्मी को message भेजो कि मैं घर आ रहा हूँ",
+      "text": "ममी को मेसेच भेजो कि मैं घर आ रहा हूँ.",
+      "ms": 3562
+    },
+    {
+      "id": "hx-volume",
+      "ref": "volume थोड़ा कम कर दो",
+      "text": "वल्यून फोरा कम कर दो",
+      "ms": 1163
+    },
+    {
+      "id": "hx-news",
+      "ref": "आज की cricket news बताओ",
+      "text": "आज की क्रिकट नूज बताओ?",
+      "ms": 1600
+    }
+  ],
+  "gpt-4o-mini-transcribe": [
+    {
+      "id": "en-timer",
+      "ref": "Set a timer for ten minutes for the pasta.",
+      "text": "Set a timer for 10 minutes for the pasta.",
+      "ms": 587
+    },
+    {
+      "id": "en-call",
+      "ref": "Call Soham.",
+      "text": "Call Soham.",
+      "ms": 801
+    },
+    {
+      "id": "en-weather",
+      "ref": "What's the weather in Mumbai today?",
+      "text": "What's the weather in Mumbai today?",
+      "ms": 1083
+    },
+    {
+      "id": "en-play",
+      "ref": "Play A Thousand Years on YouTube.",
+      "text": "Play A Thousand Years on YouTube.",
+      "ms": 3487
+    },
+    {
+      "id": "en-remind",
+      "ref": "Remind me at seven thirty p m to call mom.",
+      "text": "Remind me at 7:30 PM to call mom.",
+      "ms": 1895
+    },
+    {
+      "id": "en-torch",
+      "ref": "Turn on the flashlight.",
+      "text": "Turn on the flashlight.",
+      "ms": 610
+    },
+    {
+      "id": "en-search",
+      "ref": "Who won the last IPL final?",
+      "text": "Who won the last IPL final?",
+      "ms": 645
+    },
+    {
+      "id": "en-whatsapp",
+      "ref": "Send a WhatsApp message to Pappa saying I'll be late tonight.",
+      "text": "Send a WhatsApp message to Papa saying I'll be late tonight.",
+      "ms": 974
+    },
+    {
+      "id": "hi-timer",
+      "ref": "दस मिनट का टाइमर लगा दो",
+      "text": "दस मिनट का टाइमर लगा दो।",
+      "ms": 2013
+    },
+    {
+      "id": "hi-call",
+      "ref": "सोहम को कॉल करो",
+      "text": "सो हमको कॉल करो।",
+      "ms": 1454
+    },
+    {
+      "id": "hi-weather",
+      "ref": "आज मुंबई का मौसम कैसा है",
+      "text": "आज मुंबई का मौसम कैसा है?",
+      "ms": 637
+    },
+    {
+      "id": "hx-play",
+      "ref": "Arijit Singh के गाने बजाओ",
+      "text": "हरजीत सिंह के गाने बजाओ।",
+      "ms": 1083
+    },
+    {
+      "id": "hx-alarm",
+      "ref": "कल सुबह सात बजे का alarm लगा दो",
+      "text": "कल सुबह सात बजे का अलार्म लगा दो।",
+      "ms": 664
+    },
+    {
+      "id": "hx-msg",
+      "ref": "मम्मी को message भेजो कि मैं घर आ रहा हूँ",
+      "text": "ममी को मैसेज भेजो कि मैं घर आ रहा हूँ।",
+      "ms": 1423
+    },
+    {
+      "id": "hx-volume",
+      "ref": "volume थोड़ा कम कर दो",
+      "text": "वॉल्यूम थोड़ा कम कर दो।",
+      "ms": 866
+    },
+    {
+      "id": "hx-news",
+      "ref": "आज की cricket news बताओ",
+      "text": "आज की क्रिकेट न्यूज बताओ।",
+      "ms": 548
+    }
+  ],
+  "gpt-4o-transcribe": [
+    {
+      "id": "en-timer",
+      "ref": "Set a timer for ten minutes for the pasta.",
+      "text": "Set a timer for 10 minutes for the pasta.",
+      "ms": 703
+    },
+    {
+      "id": "en-call",
+      "ref": "Call Soham.",
+      "text": "Call सोहम.",
+      "ms": 588
+    },
+    {
+      "id": "en-weather",
+      "ref": "What's the weather in Mumbai today?",
+      "text": "What's the weather in मुंबई today?",
+      "ms": 4038
+    },
+    {
+      "id": "en-play",
+      "ref": "Play A Thousand Years on YouTube.",
+      "text": "Play 8000 years on YouTube.",
+      "ms": 1326
+    },
+    {
+      "id": "en-remind",
+      "ref": "Remind me at seven thirty p m to call mom.",
+      "text": "Remind me at 7:30 PM to call mom.",
+      "ms": 1932
+    },
+    {
+      "id": "en-torch",
+      "ref": "Turn on the flashlight.",
+      "text": "Turn on the flashlight.",
+      "ms": 605
+    },
+    {
+      "id": "en-search",
+      "ref": "Who won the last IPL final?",
+      "text": "Who won the last IPL final?",
+      "ms": 644
+    },
+    {
+      "id": "en-whatsapp",
+      "ref": "Send a WhatsApp message to Pappa saying I'll be late tonight.",
+      "text": "Send a Whatsapp message to पप्पा saying I'll be late tonight.",
+      "ms": 800
+    },
+    {
+      "id": "hi-timer",
+      "ref": "दस मिनट का टाइमर लगा दो",
+      "text": "दस मिनट का टाइमर लगा दो।",
+      "ms": 661
+    },
+    {
+      "id": "hi-call",
+      "ref": "सोहम को कॉल करो",
+      "text": "सोहम को कॉल करो।",
+      "ms": 788
+    },
+    {
+      "id": "hi-weather",
+      "ref": "आज मुंबई का मौसम कैसा है",
+      "text": "आज मुंबई का मौसम कैसा है?",
+      "ms": 2030
+    },
+    {
+      "id": "hx-play",
+      "ref": "Arijit Singh के गाने बजाओ",
+      "text": "अरिजीत सिंह के गाने बजाओ।",
+      "ms": 1348
+    },
+    {
+      "id": "hx-alarm",
+      "ref": "कल सुबह सात बजे का alarm लगा दो",
+      "text": "कल सुबह सात बजे का अलार्म लगा दो।",
+      "ms": 699
+    },
+    {
+      "id": "hx-msg",
+      "ref": "मम्मी को message भेजो कि मैं घर आ रहा हूँ",
+      "text": "मम्मी को मैसेज भेजो कि मैं घर आ रहा हूँ.",
+      "ms": 2460
+    },
+    {
+      "id": "hx-volume",
+      "ref": "volume थोड़ा कम कर दो",
+      "text": "वॉल्यूम थोड़ा कम कर दो।",
+      "ms": 620
+    },
+    {
+      "id": "hx-news",
+      "ref": "आज की cricket news बताओ",
+      "text": "आज की cricket news बताओ.",
+      "ms": 641
+    }
+  ],
+  "gpt-transcribe": [
+    {
+      "id": "en-timer",
+      "ref": "Set a timer for ten minutes for the pasta.",
+      "text": "Set a timer for 10 minutes for the pasta.",
+      "ms": 766
+    },
+    {
+      "id": "en-call",
+      "ref": "Call Soham.",
+      "text": "Call Soham.",
+      "ms": 730
+    },
+    {
+      "id": "en-weather",
+      "ref": "What's the weather in Mumbai today?",
+      "text": "What's the weather in Mumbai today?",
+      "ms": 699
+    },
+    {
+      "id": "en-play",
+      "ref": "Play A Thousand Years on YouTube.",
+      "text": "Play A Thousand Years on YouTube.",
+      "ms": 1496
+    },
+    {
+      "id": "en-remind",
+      "ref": "Remind me at seven thirty p m to call mom.",
+      "text": "Remind me at 7:30 p.m. to call mom.",
+      "ms": 5931
+    },
+    {
+      "id": "en-torch",
+      "ref": "Turn on the flashlight.",
+      "text": "Turn on the flashlight.",
+      "ms": 860
+    },
+    {
+      "id": "en-search",
+      "ref": "Who won the last IPL final?",
+      "text": "Who won the last IPL final?",
+      "ms": 742
+    },
+    {
+      "id": "en-whatsapp",
+      "ref": "Send a WhatsApp message to Pappa saying I'll be late tonight.",
+      "text": "Send a WhatsApp message to Papa saying I'll be late tonight.",
+      "ms": 775
+    },
+    {
+      "id": "hi-timer",
+      "ref": "दस मिनट का टाइमर लगा दो",
+      "text": "दस मिनट का टाइमर लगा दो।",
+      "ms": 2204
+    },
+    {
+      "id": "hi-call",
+      "ref": "सोहम को कॉल करो",
+      "text": "सो हमको कॉल करो।",
+      "ms": 808
+    },
+    {
+      "id": "hi-weather",
+      "ref": "आज मुंबई का मौसम कैसा है",
+      "text": "आज मुंबई का मौसम कैसा है?",
+      "ms": 1647
+    },
+    {
+      "id": "hx-play",
+      "ref": "Arijit Singh के गाने बजाओ",
+      "text": "अरेजीत सिंह के गाने बजाओ।",
+      "ms": 2132
+    },
+    {
+      "id": "hx-alarm",
+      "ref": "कल सुबह सात बजे का alarm लगा दो",
+      "text": "कल सुबह सात बजे का अलार्म लगा दो।",
+      "ms": 693
+    },
+    {
+      "id": "hx-msg",
+      "ref": "मम्मी को message भेजो कि मैं घर आ रहा हूँ",
+      "text": "मम्मी को मैसेज भेजो कि मैं घर आ रहा हूँ।",
+      "ms": 771
+    },
+    {
+      "id": "hx-volume",
+      "ref": "volume थोड़ा कम कर दो",
+      "text": "वॉल्यूम थोड़ा कम कर दो।",
+      "ms": 720
+    },
+    {
+      "id": "hx-news",
+      "ref": "आज की cricket news बताओ",
+      "text": "आज की क्रिकेट न्यूज़ बताओ।",
+      "ms": 602
+    }
+  ]
+}

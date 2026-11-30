@@ -1,0 +1,179 @@
+<title>Zero-Cost Voice Stack</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+/* Feasibility memo: cost ladder first, then the routing ladder as the architecture, verdict pills throughout */
+:root {
+  --bg: #F1F4F6;
+  --surface: #FFFFFF;
+  --ink: #131A1F;
+  --muted: #5D6B74;
+  --line: #D8DFE4;
+  --accent: #0E6A8A;          /* deep teal: economics, not marketing */
+  --accent-soft: #DCEDF4;
+  --go: #20704B;
+  --go-soft: #DFEEE5;
+  --stop: #AC3430;
+  --stop-soft: #F4E0DE;
+  --warm: #A8620F;
+  --warm-soft: #F5E9D9;
+  --font-display: "Bricolage Grotesque", "Avenir Next", system-ui, sans-serif;
+  --font-body: "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, "SF Mono", Menlo, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0F1417; --surface: #171E23; --ink: #E4EAED; --muted: #91A0AA; --line: #2A343B;
+    --accent: #55B2D4; --accent-soft: #11313E; --go: #6CC296; --go-soft: #1A2B21; --stop: #E07B74; --stop-soft: #33201E;
+    --warm: #DFA050; --warm-soft: #322613;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #0F1417; --surface: #171E23; --ink: #E4EAED; --muted: #91A0AA; --line: #2A343B;
+  --accent: #55B2D4; --accent-soft: #11313E; --go: #6CC296; --go-soft: #1A2B21; --stop: #E07B74; --stop-soft: #33201E;
+  --warm: #DFA050; --warm-soft: #322613;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+body {
+  background: var(--bg); color: var(--ink); font: 15.5px/1.6 var(--font-body);
+  padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px));
+  padding-block: 40px 80px;
+}
+main { max-width: 800px; margin: 0 auto; display: flex; flex-direction: column; gap: 54px; }
+h1, h2, h3 { font-family: var(--font-display); text-wrap: balance; margin: 0; line-height: 1.12; }
+h1 { font-size: clamp(2.2rem, 6vw, 3.1rem); font-weight: 700; letter-spacing: -0.02em; }
+h2 { font-size: 1.5rem; font-weight: 700; }
+h3 { font-size: 1.04rem; font-weight: 700; }
+p { margin: 0; max-width: 68ch; }
+section { display: flex; flex-direction: column; gap: 16px; }
+.eyebrow { font: 500 0.74rem/1 var(--font-mono); letter-spacing: 0.09em; text-transform: uppercase; color: var(--muted); }
+.lede { font-size: 1.1rem; color: var(--muted); }
+.lede strong { color: var(--ink); }
+code { font-family: var(--font-mono); font-size: 0.88em; }
+.m { font-family: var(--font-mono); color: var(--warm); font-variant-numeric: tabular-nums; font-weight: 500; }
+.pill { display: inline-block; font: 500 0.72rem/1 var(--font-mono); padding: 4px 8px; border-radius: 6px; white-space: nowrap; }
+.pill.go { background: var(--go-soft); color: var(--go); }
+.pill.no { background: var(--stop-soft); color: var(--stop); }
+.pill.teal { background: var(--accent-soft); color: var(--accent); }
+.pill.warm { background: var(--warm-soft); color: var(--warm); }
+.tablewrap { overflow-x: auto; border: 1px solid var(--line); border-radius: 10px; background: var(--surface); }
+table { border-collapse: collapse; width: 100%; min-width: 600px; font-size: 0.92rem; }
+th, td { text-align: left; padding: 10px 13px; border-bottom: 1px solid var(--line); vertical-align: top; }
+th { font: 500 0.71rem/1.2 var(--font-mono); text-transform: uppercase; letter-spacing: 0.07em; color: var(--muted); background: var(--bg); }
+tr:last-child td { border-bottom: 0; }
+td .sub { display: block; font-size: 0.8rem; color: var(--muted); margin-top: 2px; }
+td.num { font-family: var(--font-mono); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.ladder { display: flex; flex-direction: column; gap: 10px; }
+.rung { display: flex; gap: 14px; align-items: flex-start; background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 14px 16px; }
+.rung .lvl { flex: 0 0 auto; width: 44px; height: 44px; border-radius: 10px; background: var(--accent-soft); color: var(--accent); font: 700 0.95rem/44px var(--font-mono); text-align: center; }
+.rung.hot .lvl { background: var(--accent); color: var(--surface); }
+.rung .body { display: flex; flex-direction: column; gap: 3px; min-width: 0; }
+.rung p { font-size: 0.92rem; color: var(--muted); }
+.rung .meta { font: 500 0.75rem/1.5 var(--font-mono); color: var(--warm); }
+.cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 13px; }
+.card { display: flex; flex-direction: column; gap: 7px; padding: 15px 16px; background: var(--surface); border: 1px solid var(--line); border-radius: 10px; min-width: 0; }
+.card p { font-size: 0.9rem; color: var(--muted); }
+.callout { border: 1px solid var(--line); border-left: 4px solid var(--accent); background: var(--surface); border-radius: 8px; padding: 14px 16px; font-size: 0.95rem; }
+.callout.red { border-left-color: var(--stop); }
+ul.plain { margin: 0; padding-left: 18px; display: flex; flex-direction: column; gap: 7px; max-width: 72ch; }
+ul.plain li::marker { color: var(--accent); }
+.caption { font-size: 0.85rem; color: var(--muted); }
+a { color: var(--accent); }
+@media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }
+</style>
+
+<main>
+  <header style="display:flex;flex-direction:column;gap:14px">
+    <span class="eyebrow">earbuds intelligence · feasibility memo · 17 Nov 2026</span>
+    <h1>Zero-Cost Voice Stack</h1>
+    <p class="lede">Can usage feel <strong>unlimited</strong> without burning money? Yes — but only by admitting what the numbers say: <strong>native-audio Gemini Live, our current architecture, is the money hole</strong> (a heavy user ≈ ₹490–580/month). The fix is the same split every surviving assistant converged on: always-on stages live on the phone, the cloud gets only the long tail.</p>
+  </header>
+
+  <section>
+    <span class="eyebrow">1 · The cost ladder</span>
+    <h2>Same command, four prices</h2>
+    <div class="tablewrap">
+      <table>
+        <thead><tr><th>Stack</th><th>Per command</th><th>Heavy user / month*</th><th>Notes</th></tr></thead>
+        <tbody>
+          <tr><td>Native audio Live <span class="sub">today's Omi — mic streams, Omi's voice streams back</span></td><td class="num">$0.004–0.01 <span class="m">₹0.3–0.8</span></td><td class="num">≈ ₹490–580</td><td>Best feel; long chats re-bill context, so cost grows superlinearly</td></tr>
+          <tr><td>Half-cascade Live <span class="sub">audio in → text out → cloud TTS</span></td><td class="num">≈ $0.0025 <span class="m">₹0.2</span></td><td class="num">≈ ₹250</td><td>Cloud TTS dominates — and its price doubles Jan 1 2027</td></tr>
+          <tr><td>Full cascade <span class="sub">phone ASR → Flash-Lite text → phone TTS</span></td><td class="num">$0.0001–0.0007 <span class="m">₹0.01–0.06</span></td><td class="num">≈ ₹5–30</td><td><strong>100–250× cheaper.</strong> Fine for commands; loses prosody for chat</td></tr>
+          <tr><td>Fully local <span class="sub">phone ASR → tiny model/rules → phone TTS</span></td><td class="num">$0 <span class="m">₹0</span></td><td class="num">₹0</td><td>Quality floor; latency ~2.5–5 s on a Dimensity 6300 (est.)</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="caption">*20 commands + 5 min of chat a day. Prices Nov 2026: Live audio ≈ $0.0045/min in + $0.018/min out; Flash-Lite ≈ $0.10–0.30/M in. Full math in <code>earbuds/notes/cost-math.md</code>.</p>
+    <div class="callout">Reality check on "unlimited": real users average <strong>~3–10 short commands a day</strong> (smart-speaker data; phone assistants lower). The median free user on the cascade costs <strong>paise per month</strong>. The cap isn't for the median user — it's for the one who talks to Omi for an hour daily in native-audio mode.</div>
+  </section>
+
+  <section>
+    <span class="eyebrow">2 · The architecture</span>
+    <h2>Route down, escalate up</h2>
+    <p>Every turn enters at the cheapest rung that can handle it and escalates only on low confidence. This is Apple's shipped pattern (a ~3B on-device model answers most requests, hard ones go to their cloud), Home Assistant's pattern (local intent matcher first, LLM fallback), and the opposite of Alexa's all-cloud design that lost Amazon $25B.</p>
+    <div class="ladder">
+      <div class="rung"><div class="lvl">L0</div><div class="body"><h3>Reflex — intent match on device</h3><p>Regex/grammar over the transcript: pause, volume, torch, "timer 10 minutes", repeated phrasings learned from history. No model at all.</p><span class="meta">~50 ms · ₹0 · target ≈ 40% of turns</span></div></div>
+      <div class="rung"><div class="lvl">L1</div><div class="body"><h3>Local router — tiny model on phone</h3><p>1–2B tool-calling model (Hammer 2.0 / Qwen3-1.7B, LoRA'd on our ~25 tools, constrained JSON output) picks the tool and arguments. CPU-only on a Dimensity 6300: ~4–8 tok/s, so outputs stay under 60 tokens.</p><span class="meta">~1–3 s · ₹0 · +20–30% of turns</span></div></div>
+      <div class="rung"><div class="lvl">L2</div><div class="body"><h3>Cloud cascade — Flash-Lite text</h3><p>Phone ASR text → Flash-Lite with tools → phone TTS speaks the reply. Open questions, web search, multi-step reasoning, agent steps.</p><span class="meta">~1–2 s · ₹0.01–0.06/turn · ~20–30% of turns</span></div></div>
+      <div class="rung hot"><div class="lvl">L3</div><div class="body"><h3>Conversation mode — Live native audio</h3><p>The warm, interruptible, emotional Omi. Entered explicitly ("let's talk", long chats) or by escalation. This is the only rung that costs real money — so it's the only rung with a cap.</p><span class="meta">sub-second feel · ₹1.4/min · capped on free</span></div></div>
+    </div>
+    <p class="caption">Wake path in front of all rungs: Silero VAD (~2 MB) gates sherpa-onnx keyword spotting ("hi omisaur", no retraining for new phrases), then a one-shot speaker check on the 2 s after the wake so only the owner's voice triggers — all on-device, all Apache-licensed.</p>
+  </section>
+
+  <section>
+    <span class="eyebrow">3 · The on-device kit</span>
+    <h2>What actually runs on a ₹12k phone</h2>
+    <p>Hard constraint found: the Dimensity 6300 has <strong>no usable NPU path</strong> for LLMs (Google's and MediaTek's NPU builds cover flagships only; a D9300 compile attempt fails outright) and ~17 GB/s memory bandwidth. Everything below is CPU-only and sized for it.</p>
+    <div class="tablewrap">
+      <table>
+        <thead><tr><th>Layer</th><th>Pick</th><th>RAM</th><th>Why</th></tr></thead>
+        <tbody>
+          <tr><td>Wake + VAD</td><td>Silero VAD → sherpa-onnx KWS</td><td class="num">~10 MB</td><td>Custom phrase as text tokens; VAD-gating keeps battery at a few %/day (est.)</td></tr>
+          <tr><td>Owner check</td><td>sherpa-onnx speaker-ID, post-wake only</td><td class="num">~30 MB</td><td>Fixes "nearby video triggered Omi" properly</td></tr>
+          <tr><td>ASR</td><td><strong>Android's built-in on-device SpeechRecognizer</strong> (hi-IN + en-IN) first; sherpa-onnx streaming zipformer fallback</td><td class="num">0–200 MB</td><td>The free lunch: system ASR costs nothing, handles Hinglish in Latin script; availability varies per OEM — detect at runtime</td></tr>
+          <tr><td>Router LLM</td><td>Hammer 2.0-1.5B (CC-BY) or Qwen3-1.7B Q4, llama.cpp JNI, our-tools LoRA</td><td class="num">~1.3 GB</td><td>1B generic models route badly (BFCL ~22%); tool-specialists at 1.5B do; Octopus-style LoRA ≈ a few hundred dollars once</td></tr>
+          <tr><td>TTS</td><td>sherpa-onnx + Supertonic (MIT) or Piper hi-IN; system TTS fallback</td><td class="num">~100–200 MB</td><td>Sentence-streaming; Kokoro (the warm one) is slower than real time on this CPU</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="caption">≈1.7 GB peak on an 8 GB phone; on 4–6 GB phones drop to a 0.5–0.6B router and unload between turns. One library (sherpa-onnx, Apache-2.0, Kotlin AAR) covers KWS + ASR + TTS + speaker-ID. License traps: xLAM router is non-commercial, the maintained Piper fork is GPLv3, openWakeWord's pretrained models are CC-NC.</p>
+  </section>
+
+  <section>
+    <span class="eyebrow">4 · Keys & quotas</span>
+    <h2>The BYOK line that keeps us un-banned</h2>
+    <ul class="plain">
+      <li><strong>Safe:</strong> the user's own Gemini key stored on their device, calls going device-direct to Google. Their free quota easily covers 50–100 Flash-Lite turns/day.</li>
+      <li><strong>Bannable:</strong> pooling or proxying free-tier keys through our server — Gemini's terms bar powering an API with the API and circumventing limits. The hosted free tier must run on our paid key, which is fine because the cascade makes it cost paise.</li>
+      <li><strong>Volatile:</strong> Google stopped publishing free-tier RPM/RPD; Live free access is murky. Design so the free tier never depends on Google's free quota.</li>
+    </ul>
+  </section>
+
+  <section>
+    <span class="eyebrow">5 · Tier design</span>
+    <h2>Free that feels unlimited, paid that funds it</h2>
+    <div class="cards">
+      <div class="card"><h3>Free</h3><p>Unlimited commands (L0–L2) + a daily taste of conversation mode (say 10 min). Expected cost <span class="m">₹5–60/user/mo</span>, median far lower — the cascade is why this is affordable at all.</p></div>
+      <div class="card"><h3>BYOK</h3><p>Paste your key → everything unlimited, device-direct, costs us ₹0. The power-user and privacy path; already built in Settings.</p></div>
+      <div class="card"><h3>Paid · ₹99–199/mo</h3><p>Unlimited native-audio conversation + hosted memory. 5 min/day of Live ≈ ₹290/mo raw — margins hold because median usage is far below the cap. Nabu Casa proves the price point.</p></div>
+    </div>
+  </section>
+
+  <section>
+    <span class="eyebrow">6 · Build order</span>
+    <h2>Highest leverage first</h2>
+    <ul class="plain">
+      <li><strong>1. Cascade mode for commands</strong> — Android system ASR → Flash-Lite (our existing tools.ts works as-is) → system TTS. No new models, ~a week, and the cost problem is 95% solved. Live stays as explicit chat mode.</li>
+      <li><strong>2. Voice upgrade</strong> — sherpa-onnx TTS (Supertonic/Piper-hi) replaces robotic system TTS; pre-render Omi's fixed phrases (chirps, "On it") once.</li>
+      <li><strong>3. L0 reflex table</strong> — regex intents for the top 20 commands, learned aliases from history.</li>
+      <li><strong>4. Wake word + owner check</strong> — sherpa-onnx KWS "hi omisaur" + speaker-ID; measure battery for a week before defaulting on.</li>
+      <li><strong>5. L1 router</strong> — Hammer/Qwen LoRA on our tool schema; ship only if it beats Flash-Lite routing on our own eval set (the cascade is already so cheap that local routing is a latency/offline play, not a cost play).</li>
+      <li><strong>6. Telemetry</strong> — log rung-hit rates and per-user cost; the free-tier cap is set from data, not guesses.</li>
+    </ul>
+    <div class="callout red"><strong>Open risks:</strong> Hinglish ASR quality has no independent benchmark (test system recognizer vs Shruti vs IndicConformer on real voices first); D6300 thermals cut sustained speed ~40%; Live context re-billing makes long chats superlinear (verify); cloud-TTS prices double Jan 1 2027 — another reason TTS goes local.</div>
+  </section>
+</main>

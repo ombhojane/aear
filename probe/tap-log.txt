@@ -1,0 +1,14 @@
+[  0.09s] probe live for 90s — tap away
+[ 18.06s] EVENT previousTrack  (gap since prev —)
+[ 20.90s] EVENT previousTrack  (gap since prev 2.84s)
+[ 24.17s] VOLUME -> 0.41
+[ 24.17s] VOLUME -> 0.41
+[ 29.80s] VOLUME -> 0.41
+[ 29.80s] VOLUME -> 0.41
+[ 29.80s] VOLUME -> 0.41
+[ 29.81s] VOLUME -> 0.41
+[ 29.81s] VOLUME -> 0.41
+[ 29.81s] VOLUME -> 0.41
+[ 29.81s] VOLUME -> 0.41
+[ 29.81s] VOLUME -> 0.41
+[ 94.58s] done

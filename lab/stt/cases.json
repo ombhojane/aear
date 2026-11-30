@@ -1,0 +1,181 @@
+[
+ {
+  "id": "en-timer",
+  "voice": "Rishi",
+  "lang": "en",
+  "text": "Set a timer for ten minutes for the pasta.",
+  "tool": "set_timer",
+  "check": {
+   "seconds": 600
+  }
+ },
+ {
+  "id": "en-call",
+  "voice": "Tara",
+  "lang": "en",
+  "text": "Call Soham.",
+  "tool": "call_contact",
+  "check": {
+   "name": [
+    "soham",
+    "सोहम",
+    "सो हम"
+   ]
+  }
+ },
+ {
+  "id": "en-weather",
+  "voice": "Aman",
+  "lang": "en",
+  "text": "What's the weather in Mumbai today?",
+  "tool": "weather",
+  "check": {}
+ },
+ {
+  "id": "en-play",
+  "voice": "Rishi",
+  "lang": "en",
+  "text": "Play A Thousand Years on YouTube.",
+  "tool": "play_media",
+  "check": {
+   "query": [
+    "thousand years"
+   ]
+  }
+ },
+ {
+  "id": "en-remind",
+  "voice": "Tara",
+  "lang": "en",
+  "text": "Remind me at seven thirty p m to call mom.",
+  "tool": "set_reminder",
+  "check": {
+   "at": "19:30"
+  }
+ },
+ {
+  "id": "en-torch",
+  "voice": "Aman",
+  "lang": "en",
+  "text": "Turn on the flashlight.",
+  "tool": "torch",
+  "check": {
+   "on": true
+  }
+ },
+ {
+  "id": "en-search",
+  "voice": "Rishi",
+  "lang": "en",
+  "text": "Who won the last IPL final?",
+  "tool": "web_search",
+  "check": {}
+ },
+ {
+  "id": "en-whatsapp",
+  "voice": "Tara",
+  "lang": "en",
+  "text": "Send a WhatsApp message to Pappa saying I'll be late tonight.",
+  "tool": "whatsapp_message",
+  "check": {
+   "to": [
+    "pappa",
+    "papa",
+    "पप्पा",
+    "पापा"
+   ]
+  }
+ },
+ {
+  "id": "hi-timer",
+  "voice": "Lekha",
+  "lang": "hi",
+  "text": "दस मिनट का टाइमर लगा दो",
+  "tool": "set_timer",
+  "check": {
+   "seconds": 600
+  }
+ },
+ {
+  "id": "hi-call",
+  "voice": "Lekha",
+  "lang": "hi",
+  "text": "सोहम को कॉल करो",
+  "tool": "call_contact",
+  "check": {
+   "name": [
+    "soham",
+    "सोहम",
+    "सो हम"
+   ]
+  }
+ },
+ {
+  "id": "hi-weather",
+  "voice": "Lekha",
+  "lang": "hi",
+  "text": "आज मुंबई का मौसम कैसा है",
+  "tool": "weather",
+  "check": {}
+ },
+ {
+  "id": "hx-play",
+  "voice": "Lekha",
+  "lang": "hinglish",
+  "text": "Arijit Singh के गाने बजाओ",
+  "tool": "play_media",
+  "check": {
+   "query": [
+    "arijit",
+    "अरिजीत",
+    "अरेजीत",
+    "हरजीत"
+   ]
+  }
+ },
+ {
+  "id": "hx-alarm",
+  "voice": "Lekha",
+  "lang": "hinglish",
+  "text": "कल सुबह सात बजे का alarm लगा दो",
+  "tool": "set_alarm",
+  "check": {
+   "at": "07:00"
+  }
+ },
+ {
+  "id": "hx-msg",
+  "voice": "Lekha",
+  "lang": "hinglish",
+  "text": "मम्मी को message भेजो कि मैं घर आ रहा हूँ",
+  "tool": [
+   "send_sms",
+   "whatsapp_message"
+  ],
+  "check": {
+   "to": [
+    "mumm",
+    "mom",
+    "मम्मी",
+    "ममी",
+    "माँ"
+   ]
+  }
+ },
+ {
+  "id": "hx-volume",
+  "voice": "Lekha",
+  "lang": "hinglish",
+  "text": "volume थोड़ा कम कर दो",
+  "tool": "set_volume",
+  "check": {}
+ },
+ {
+  "id": "hx-news",
+  "voice": "Lekha",
+  "lang": "hinglish",
+  "text": "आज की cricket news बताओ",
+  "tool": "news",
+  "check": {}
+ }
+]

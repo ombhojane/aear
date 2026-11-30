@@ -1,0 +1,44 @@
+[  0.14s] probe live for 200s — tap away
+[  5.21s] --- STEP: LEFT single tap
+[ 10.82s] [LEFT single tap] EVENT pause  (gap since prev —)
+[ 12.63s] [LEFT single tap] EVENT play  (gap since prev 1.81s)
+[ 13.19s] --- STEP: LEFT double tap
+[ 21.13s] --- STEP: LEFT triple tap
+[ 24.38s] [LEFT triple tap] EVENT previousTrack  (gap since prev 11.75s)
+[ 26.60s] [LEFT triple tap] EVENT previousTrack  (gap since prev 2.23s)
+[ 28.37s] [LEFT triple tap] EVENT previousTrack  (gap since prev 1.77s)
+[ 29.12s] --- STEP: LEFT long press, two seconds
+[ 30.02s] [LEFT long press, two seconds] EVENT previousTrack  (gap since prev 1.65s)
+[ 33.08s] [LEFT long press, two seconds] VOLUME -> 0.41
+[ 33.08s] [LEFT long press, two seconds] VOLUME -> 0.41
+[ 33.40s] [LEFT long press, two seconds] VOLUME -> 0.41
+[ 33.40s] [LEFT long press, two seconds] VOLUME -> 0.41
+[ 38.01s] --- STEP: RIGHT single tap
+[ 39.85s] [RIGHT single tap] VOLUME -> 0.41
+[ 39.85s] [RIGHT single tap] VOLUME -> 0.41
+[ 39.85s] [RIGHT single tap] VOLUME -> 0.41
+[ 39.85s] [RIGHT single tap] VOLUME -> 0.41
+[ 39.85s] [RIGHT single tap] VOLUME -> 0.41
+[ 39.85s] [RIGHT single tap] VOLUME -> 0.41
+[ 39.85s] [RIGHT single tap] VOLUME -> 0.41
+[ 39.85s] [RIGHT single tap] VOLUME -> 0.41
+[ 42.34s] [RIGHT single tap] EVENT pause  (gap since prev 12.32s)
+[ 46.47s] --- STEP: RIGHT double tap
+[ 54.39s] --- STEP: RIGHT triple tap
+[ 61.18s] [RIGHT triple tap] EVENT nextTrack  (gap since prev 18.84s)
+[ 62.37s] --- STEP: RIGHT long press, two seconds
+[ 65.65s] [RIGHT long press, two seconds] EVENT pause  (gap since prev 4.47s)
+[ 67.71s] [RIGHT long press, two seconds] VOLUME -> 0.41
+[ 67.71s] [RIGHT long press, two seconds] VOLUME -> 0.41
+[ 67.92s] [RIGHT long press, two seconds] VOLUME -> 0.41
+[ 67.92s] [RIGHT long press, two seconds] VOLUME -> 0.41
+[ 71.19s] --- STEP: BOTH buds, long press together
+[ 73.96s] [BOTH buds, long press together] VOLUME -> 0.41
+[ 73.96s] [BOTH buds, long press together] VOLUME -> 0.41
+[ 73.96s] [BOTH buds, long press together] VOLUME -> 0.41
+[ 73.97s] [BOTH buds, long press together] VOLUME -> 0.41
+[ 73.97s] [BOTH buds, long press together] VOLUME -> 0.41
+[ 73.97s] [BOTH buds, long press together] VOLUME -> 0.41
+[ 73.97s] [BOTH buds, long press together] VOLUME -> 0.41
+[ 73.97s] [BOTH buds, long press together] VOLUME -> 0.41
+[ 81.81s] done

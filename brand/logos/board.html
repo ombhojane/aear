@@ -1,0 +1,480 @@
+<title>Earbud Brand Round 1</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=Inter:wght@400;500;600&display=swap">
+<style>
+/* Layout: a working board. Names → logos → app home. Neutral page so the logo colors carry it. */
+:root {
+  --bg: #f6f5f9; --card: #ffffff; --fg: #17161c; --muted: #6c6a78; --line: #e4e2ec;
+  --accent: #6a5cf0; --accent-soft: #ebe8ff; --good: #1d8a52; --warn: #b4540f;
+  --display: "Bricolage Grotesque", "Inter", system-ui, sans-serif;
+  --text: "Inter", system-ui, -apple-system, sans-serif;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --bg: #121117; --card: #1c1b23; --fg: #f1f0f6; --muted: #a09eae; --line: #2d2b38;
+  --accent: #9d93ff; --accent-soft: #2a2648; --good: #4fd08b; --warn: #f0a160; color-scheme: dark } }
+:root[data-theme="dark"] {
+  --bg: #121117; --card: #1c1b23; --fg: #f1f0f6; --muted: #a09eae; --line: #2d2b38;
+  --accent: #9d93ff; --accent-soft: #2a2648; --good: #4fd08b; --warn: #f0a160; color-scheme: dark }
+
+body { background: var(--bg); color: var(--fg); font: 15px/1.55 var(--text); }
+.wrap { max-width: 1120px; margin: 0 auto; padding-block: 40px 80px;
+  padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px));
+  display: grid; gap: 64px; }
+h1, h2 { font-family: var(--display); font-weight: 700; letter-spacing: -0.02em; text-wrap: balance; margin: 0; }
+h1 { font-size: clamp(30px, 5vw, 46px); line-height: 1.05; }
+h2 { font-size: 26px; }
+p { margin: 0; max-width: 65ch; }
+.lede { color: var(--muted); font-size: 16px; }
+header { display: grid; gap: 12px; }
+.eyebrow { font-size: 12px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--accent); }
+section { display: grid; gap: 20px; }
+.sec-head { display: grid; gap: 6px; }
+
+/* Names */
+.names { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 12px; }
+.name { background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 18px; display: grid; gap: 8px;
+  text-align: left; font: inherit; color: inherit; cursor: pointer; align-content: start; }
+.name:hover { border-color: var(--accent); }
+.name:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.name[aria-pressed="true"] { border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-soft); }
+.name b { font-family: var(--display); font-size: 26px; font-weight: 700; letter-spacing: -0.02em; }
+.name .say { font-size: 13px; color: var(--accent); font-weight: 500; }
+.name p { font-size: 14px; color: var(--muted); }
+.pick { justify-self: start; font-size: 11px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase;
+  background: var(--accent); color: var(--card); padding: 3px 8px; border-radius: 99px; }
+.note { font-size: 14px; color: var(--muted); border-left: 2px solid var(--line); padding-left: 12px; }
+
+/* Logos */
+.logos { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 16px; }
+.logo { background: var(--card); border: 1px solid var(--line); border-radius: 20px; overflow: hidden; display: grid; }
+.logo img { width: 100%; aspect-ratio: 1; display: block; max-width: 100%; }
+.logo .body { padding: 16px 18px 18px; display: grid; gap: 10px; }
+.logo h3 { margin: 0; font-size: 16px; font-weight: 600; display: flex; justify-content: space-between; gap: 8px; align-items: baseline; }
+.logo h3 span { font-size: 12px; font-weight: 500; color: var(--muted); }
+.logo p { font-size: 14px; color: var(--muted); }
+.sizes { display: flex; align-items: end; gap: 14px; }
+.sizes img { border-radius: 23%; display: block; box-shadow: 0 0 0 1px var(--line); }
+.sizes small { font-size: 11px; color: var(--muted); }
+.verdict { font-size: 13px; font-weight: 600; }
+.verdict.good { color: var(--good); } .verdict.warn { color: var(--warn); }
+
+/* App mock */
+.app { display: grid; grid-template-columns: minmax(0, 340px) minmax(0, 1fr); gap: 40px; align-items: start; }
+@media (max-width: 760px) { .app { grid-template-columns: minmax(0, 1fr); } }
+.phone { --p-bg: #f2f2f7; --p-card: #fff; --p-fg: #000; --p-muted: #8a8a8e; --p-line: #e5e5ea;
+  background: var(--p-bg); color: var(--p-fg); border-radius: 44px; padding: 14px 16px 20px; border: 8px solid #111;
+  display: grid; gap: 14px; max-width: 340px; width: 100%; font-family: -apple-system, "Inter", system-ui, sans-serif; justify-self: center; }
+.status { display: flex; justify-content: space-between; font-size: 13px; font-weight: 600; padding: 2px 8px 0; }
+.top { display: flex; justify-content: space-between; align-items: center; padding: 6px 4px 0; }
+.top .brand { display: flex; align-items: center; gap: 8px; }
+.top .brand img { width: 30px; height: 30px; border-radius: 8px; }
+.top b { font-size: 28px; font-weight: 700; letter-spacing: -0.02em; }
+.gear { width: 34px; height: 34px; border-radius: 50%; background: var(--p-card); display: grid; place-items: center; }
+.stage { background: #fff; border-radius: 22px; padding: 18px 16px 16px; display: grid; gap: 4px; justify-items: center; }
+.stage .photo { width: 78%; position: relative; }
+.stage .photo img { width: 100%; display: block; animation: float 5s ease-in-out infinite; }
+.stage .shadow { height: 10px; width: 60%; margin: -6px auto 0; border-radius: 50%; background: radial-gradient(closest-side, rgba(0,0,0,.18), transparent); }
+@keyframes float { 50% { transform: translateY(-4px); } }
+@media (prefers-reduced-motion: reduce) { .stage .photo img { animation: none; } }
+.stage .dev { font-size: 17px; font-weight: 600; margin-top: 6px; }
+.stage .meta { font-size: 13px; color: var(--p-muted); display: flex; gap: 6px; align-items: center; }
+.dot { width: 7px; height: 7px; border-radius: 50%; background: #34c759; }
+.batt { display: inline-flex; align-items: center; gap: 4px; font-variant-numeric: tabular-nums; }
+.batt i { width: 22px; height: 11px; border: 1.5px solid var(--p-muted); border-radius: 3px; position: relative; display: inline-block; }
+.batt i::after { content: ""; position: absolute; inset: 1.5px; right: 4px; background: #34c759; border-radius: 1px; }
+.hint { background: var(--p-card); border-radius: 18px; padding: 14px; display: flex; gap: 12px; align-items: center; }
+.hint img { width: 44px; height: 44px; border-radius: 12px; object-fit: cover; object-position: 0 0; }
+.hint b { font-size: 15px; display: block; }
+.hint span { font-size: 13px; color: var(--p-muted); }
+.group-label { font-size: 13px; color: var(--p-muted); text-transform: uppercase; letter-spacing: .03em; padding: 4px 16px 0; }
+.list { background: var(--p-card); border-radius: 14px; }
+.row { padding: 11px 16px; display: grid; gap: 1px; }
+.row + .row { border-top: 0.5px solid var(--p-line); margin-left: 16px; padding-left: 0; }
+.row b { font-size: 15px; font-weight: 500; }
+.row span { font-size: 13px; color: var(--p-muted); }
+.rules { display: grid; gap: 14px; }
+.rule { display: grid; gap: 4px; }
+.rule b { font-size: 15px; }
+.rule p { font-size: 14px; color: var(--muted); }
+.next { background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 20px; display: grid; gap: 10px; }
+.next ul { margin: 0; padding-left: 18px; display: grid; gap: 6px; }
+#final .masks { display:flex; flex-wrap:wrap; gap:20px; align-items:flex-end; }
+#final figure { margin:0; display:grid; gap:8px; justify-items:center; }
+#final figure img, #final .mono { width:120px; height:120px; object-fit:cover; }
+#final .mono { border-radius:30%; background:#dfe6f5; color:#22314f; display:grid; place-items:center; }
+#final figcaption { font-size:13px; color:var(--muted); }
+#final .small b { font-size:12px; font-weight:500; }
+</style>
+
+<div class="wrap">
+  <header>
+    <div class="eyebrow">Earbuds Intelligence · brand locked · 22 Nov 2026</div>
+    <h1>aear</h1>
+    <p class="lede">Locked: the name is aear and the icon is the light-ring chrome macro (round 10, no star). It is now the Android launcher icon. Earlier rounds sit below as history.</p>
+  </header>
+
+  <section id="final">
+    <div class="sec-head">
+      <h2>Final · aear</h2>
+      <p class="lede">The icon as Android launchers will crop it. The photo fills the 72dp visible zone of the 108dp adaptive layer over #050608, so circle, squircle and rounded-square masks all keep the ring. The outline glyph is the themed-icon and notification version.</p>
+    </div>
+    <div class="masks">
+      <figure><img src="r11/c-no-star-ring.png" style="border-radius:50%"><figcaption>Circle (Pixel)</figcaption></figure>
+      <figure><img src="r11/c-no-star-ring.png" style="border-radius:30%"><figcaption>Squircle (OPPO)</figcaption></figure>
+      <figure><img src="r11/c-no-star-ring.png" style="border-radius:18%"><figcaption>Rounded square</figcaption></figure>
+      <figure><div class="mono"><svg viewBox="0 0 108 108" width="70%"><g transform="rotate(-28 54 54)"><ellipse cx="54" cy="54" rx="24" ry="17" fill="none" stroke="currentColor" stroke-width="5"/></g></svg></div><figcaption>Themed / notification</figcaption></figure>
+      <figure class="small"><img src="r11/c-no-star-ring.png" style="border-radius:30%;width:48px;height:48px"><b>aear</b><figcaption>Home screen size</figcaption></figure>
+    </div>
+  </section>
+
+  <section id="names">
+    <div class="sec-head">
+      <h2>Names</h2>
+      <p class="lede">Plain-English puns, short enough to say out loud as a wake word. Quick checks found that almost every short pun is already used by someone, so treat these as a shortlist, not cleared names.</p>
+    </div>
+    <div class="names" id="nameGrid"></div>
+    <p class="note">Before we commit: a trademark search (India class 9 + 42), the Play Store, and the .app / .ai domains. "Buddie" is an existing open-source AI-earbuds project from UMich, so the "-bud" names sit close to it.</p>
+  </section>
+
+  <section id="round10">
+    <div class="sec-head">
+      <h2>Round 10 · your pick, refined</h2>
+      <p class="lede">The chrome macro you selected, untouched in composition: same crop, same bud entering from the right, same ear-tip. Only two things changed. The corners are filled so it's a true full-bleed square, and the star is placed five different ways instead of floating.</p>
+    </div>
+    <div class="logos" id="logo10Grid"></div>
+    <p class="note">All five are edits of the same source frame, so whichever you pick is pixel-consistent with the others; the losing treatments can still become the app's states (ring = listening, LED = idle, star = thinking).</p>
+  </section>
+
+  <section id="round9">
+    <div class="sec-head">
+      <h2>Round 9 · chrome</h2>
+      <p class="lede">You picked the chrome. Six variants, all full-bleed squares with no drawn corner (the launcher masks the shape), and the star only where light would actually land: on the rim as a specular, dead center of the glass pad, or as a single LED.</p>
+    </div>
+    <div class="logos" id="logo9Grid"></div>
+    <p class="note">Chrome is the right call for this brief: mirror polish is the one material that makes a black tile feel expensive at thumbnail size, and the reflections carry the "premium hardware" message without any extra element. The 32 px tests under each card are the real judge.</p>
+  </section>
+
+  <section id="round8">
+    <div class="sec-head">
+      <h2>Round 8 · dark, glossy, no face</h2>
+      <p class="lede">Your brief, finally pinned down: minimal futuristic, no eyes, dark premium hardware, a recognizable earbud. Intelligence shown as light, not personality. Apple / Nothing product-shot energy with Grok's austerity.</p>
+    </div>
+    <div class="logos" id="logo8Grid"></div>
+    <p class="note">The light ring is the icon: at 32 px it's a black tile with one luminous circle, which nothing else on a home screen looks like. The dot-matrix pad is the second half of the system: that LED grid becomes the app's voice-state language (listening, thinking, speaking) instead of a mascot's faces.</p>
+  </section>
+
+  <section id="round7">
+    <div class="sec-head">
+      <h2>Round 7 · the earbud, with a second reading</h2>
+      <p class="lede">Back to the earbud itself, same rule as the ear: the object has to also be something else. What else is an earbud shaped like? A quotation mark, a lightbulb, a bud that sprouts, a comma. Six concepts, three refined.</p>
+    </div>
+    <div class="logos" id="logo7Grid"></div>
+    <p class="note">The quotes idea is the only one that uses the fact that earbuds come as a pair; the pair is the pun. The bulb is the prettiest render on the whole board but "lightbulb = idea" is the oldest metaphor in design, so it's the safe pick, not the brave one.</p>
+  </section>
+
+  <section id="round6">
+    <div class="sec-head">
+      <h2>Round 6 · the ear, amplified</h2>
+      <p class="lede">You said the ear was the creative one but not amplified. Diagnosis: an ear with a bud in it is a description, not an idea. The icons that stop you have a second reading, the object is also something else. So: what else is an ear shaped like? A question mark. The helix is the hook, the earbud is the dot. Curiosity, listening, and the bud completing the question, in one silhouette.</p>
+    </div>
+    <div class="logos" id="logo6Grid"></div>
+    <p class="note">Also explored and dropped: the ear drawn as one continuous sound-wave line (reads hearing-aid), the long-press gesture at macro (too fleshy), the ear cut out of a giant spark (rendered as a glow mess). The thinking-ear is kept as a possible empty-state illustration.</p>
+  </section>
+
+  <section id="round5">
+    <div class="sec-head">
+      <h2>Round 5 · icon.museum grade</h2>
+      <p class="lede">You sent me to icon.museum. What the top 1% share: they aren't logos. They're either one physical object with lust-worthy material at an unexpected crop (the whistle, the pen nib, the mic), or a character caught mid-behaviour (the thinker seen from behind, the blob with its hand on its chin). The frame is a window, not a container. So I threw the previous rounds away and started from the product moment: a thought arriving in your ear.</p>
+    </div>
+    <div class="logos" id="logo5Grid"></div>
+    <p class="note">The dot-grille tile is hand-built SVG, not a model render, so every dot is mathematically placed; it's also the one that can be regenerated at any size with zero loss. Stems were removed from both character icons on purpose: a stem silhouette says AirPods, and our users own stemless buds.</p>
+  </section>
+
+  <section id="round4">
+    <div class="sec-head">
+      <h2>Round 4 · earpiece only, no case</h2>
+      <p class="lede">Your call: drop the case, keep only the bud, in the Grok / OpenAI register. After a fresh Pinterest sweep (orbit marks, broken rings, dot constructions), six concepts went through the loop. Four survived.</p>
+    </div>
+    <div class="logos" id="logo4Grid"></div>
+    <p class="note">Killed this round: a bean-profile bud that read as a tadpole, a waveform bud that read as garlic, and two first takes the model rendered black-on-black. The spark is the one constant across every round — it's becoming the brand's "intelligence" glyph.</p>
+  </section>
+
+  <section id="round3">
+    <div class="sec-head">
+      <h2>Round 3 · the geometric case — archive</h2>
+      <p class="lede">The case mark rebuilt from perfect pills. You liked it but wanted it pushed further, and without the case; round 4 above is that push.</p>
+    </div>
+    <div class="logos" id="logo3Grid"></div>
+    <p class="note">Also tried and killed this round: a dots-only construction that read as a shocked cartoon face, a "lid as floating ring" that read as a frisbee, and two renders where the model snuck its glow-on-black habit back in. The mark above is deliberately monochrome-first: one shape that works in black, cobalt, or white, which is exactly what adaptive icons, notification glyphs and an OLED watch face need.</p>
+  </section>
+
+  <section id="round2">
+    <div class="sec-head">
+      <h2>Round 2 · the peek, grown up</h2>
+      <p class="lede">You liked the peeking-from-the-case idea but round 1 was too childish. These push that one concept harder: each was generated, reviewed for anomalies, and the keepers were re-edited by the model. Finalists first.</p>
+    </div>
+    <div class="logos" id="logo2Grid"></div>
+    <p class="note">Killed along the way: a negative-space mark that read as a sandwich, a keyhole concept that rendered as a glowing blob, a lidded-eye case that lost its eyes, and a whispering pair where one bud grew a hand. Their images are in earbuds/brand/logos/r2 if you want a laugh.</p>
+  </section>
+
+  <section id="logos">
+    <div class="sec-head">
+      <h2>Round 1 · archive</h2>
+      <p class="lede">The first six, kept for reference. All came out AirPods-shaped; the expression sheet (F) still feeds the in-app mascot states.</p>
+    </div>
+    <div class="logos" id="logoGrid"></div>
+  </section>
+
+  <section id="app">
+    <div class="sec-head">
+      <h2>App home</h2>
+      <p class="lede">No more drawn case. This is the real boAt studio photo your server already fetches, sitting on white with a soft contact shadow, the way the AirPods card and the Nothing app do it.</p>
+    </div>
+    <div class="app">
+      <div class="phone" aria-label="Home screen mock">
+        <div class="status"><span>9:41</span><span>5G ▮▮▮</span></div>
+        <div class="top">
+          <div class="brand"><img src="r11/c-no-star-ring.png" alt="" style="border-radius:8px"><b id="mockName">aear</b></div>
+          <div class="gear" aria-hidden="true">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#8a8a8e" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg>
+          </div>
+        </div>
+        <div class="stage">
+          <div class="photo"><img src="buds-photo.png" alt="boAt Airdopes Prime Supreme in its open case"></div>
+          <div class="shadow"></div>
+          <div class="dev">Airdopes Prime Supreme</div>
+          <div class="meta"><span class="dot"></span>Connected · <span class="batt"><i></i>84%</span></div>
+        </div>
+        <div class="hint">
+          <img src="r1/F-expressions.png" alt="">
+          <div><b>Hold either bud to talk</b><span>Or say it here. Listening is off until you hold.</span></div>
+        </div>
+        <div class="group-label">Up next</div>
+        <div class="list">
+          <div class="row"><b>Pasta timer</b><span>4:12 left</span></div>
+          <div class="row"><b>Call Mom</b><span>Reminder · 7:30 PM</span></div>
+        </div>
+        <div class="group-label">Recent</div>
+        <div class="list">
+          <div class="row"><b>“Text Sahil I'm late”</b><span>Sent on WhatsApp</span></div>
+          <div class="row"><b>“Play Ye Tune Kya Kiya”</b><span>Playing on Spotify</span></div>
+        </div>
+      </div>
+      <div class="rules">
+        <div class="rule"><b>Real photos only</b><p>Every official app (AirPods, Galaxy Buds, Nothing, boAt Hearables) uses studio renders of the exact model. Ours already fetches the boAt shot; the drawn gradient fallback gets deleted. Unknown buds get a plain grey silhouette, never a fake.</p></div>
+        <div class="rule"><b>One battery number, honestly</b><p>Your Airdopes report a single battery level over Bluetooth, not left / right / case. We show what the buds actually say.</p></div>
+        <div class="rule"><b>The mascot shows state, not decoration</b><p>The four faces from concept F map to listening, thinking, done and sleeping. They replace the spinner and the status text.</p></div>
+        <div class="rule"><b>iOS grouped lists, system font</b><p>Grey page, white rounded groups, hairline dividers, no cards inside cards. Color comes only from the mascot and the product photo.</p></div>
+        <div class="next">
+          <b>What I need from you</b>
+          <ul>
+            <li>One name (or two to compare).</li>
+            <li>One logo style to take to round 2.</li>
+            <li>A yes on this home direction before I touch the Android code.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<script>
+const NAMES = [
+  { n: "aear", say: "your pick", d: "Chosen by omi. Lowercase, four letters, an ear inside a word. Not yet checked for trademark, Play Store or domain.", pick: true },
+  { n: "Earlo", say: "“Hey Earlo”", d: "Ear + Arlo. Sounds like a character's name, which suits a mascot. Two syllables, easy to say, hard to mishear." },
+  { n: "Psstbud", say: "“Psst, bud”", d: "Psst is how someone whispers in your ear. The most playful pun here. Harder to spell after hearing it once." },
+  { n: "Hmmbud", say: "“Hmm?”", d: "The thinking sound. Cute and curious, but \"hmm\" is a weak wake word because people say it all day." },
+  { n: "Earchie", say: "“Hey Earchie”", d: "Ear + Archie. Same character-name idea as Earlo, a bit sillier and more British." },
+  { n: "Whisperbud", say: "“Whisperbud”", d: "Says exactly what it is. Long at three syllables, and the gentlest of the set." },
+  { n: "Eavesbud", say: "“Eavesbud”", d: "A pun on eavesdrop. Clever, but it suggests the app listens in, the one thing an always-on mic must never imply." },
+];
+const LOGOS = [
+  { f: "A-clean-doodle", t: "Clean doodle", s: "lavender", d: "A stem bud with a face, blush and an idea sparkle. Bold outline, flat fills. The clearest at small sizes.", v: ["good", "Strongest app icon"] },
+  { f: "B-pencil", t: "Hand-drawn pencil", s: "graphite + blue bow", d: "Came back glowing on black instead of white paper, and it's lovely. Too much texture for an icon; great for onboarding and the splash screen.", v: ["warn", "Mood, not icon"] },
+  { f: "C-sticker", t: "Bold sticker", s: "pink + yellow", d: "Lots of energy, but the spark antenna reads as a lit fuse. It looks like a bomb. Keep the palette, redraw the shape.", v: ["warn", "Reads as a bomb"] },
+  { f: "D-flat-vector", t: "Flat vector", s: "lilac + lime", d: "No outlines, a thought bubble with three dots for thinking. The softest and most modern. Lime on off-white is light at small sizes.", v: ["good", "Clean, needs contrast"] },
+  { f: "E-peek-case", t: "Peeking from the case", s: "doodle, sky blue", d: "The most curious one: the bud peeks out of its case like a creature from a nest. Charming, but busy at icon size.", v: ["warn", "Great sticker, busy icon"] },
+  { f: "F-expressions", t: "Expression sheet", s: "listening · thinking · done · sleeping", d: "Not a logo. These are the mascot's states, and they can drive the app's status in place of a spinner.", v: ["good", "Use inside the app"] },
+];
+const ng = document.getElementById("nameGrid"), mock = document.getElementById("mockName");
+for (const x of NAMES) {
+  const b = document.createElement("button");
+  b.className = "name"; b.type = "button"; b.setAttribute("aria-pressed", x.pick ? "true" : "false");
+  b.innerHTML = `${x.pick ? '<span class="pick">My pick</span>' : ""}<b>${x.n}</b><span class="say">${x.say}</span><p>${x.d}</p>`;
+  b.addEventListener("click", () => {
+    ng.querySelectorAll(".name").forEach(e => e.setAttribute("aria-pressed", "false"));
+    b.setAttribute("aria-pressed", "true"); mock.textContent = x.n;
+  });
+  ng.appendChild(b);
+}
+const ROUND10 = [
+  { f: "r11/a-star-rim", t: "Star on the rim", s: "glint where the specular is", d: "The star moved off the glass onto the chrome rim at top-left, exactly where the rim's highlight peaks. It reads as a real glint, not a sticker. My pick.", v: ["good", "Recommended icon"] },
+  { f: "r11/b-star-center", t: "Star under the glass", s: "centered on the visible pad", d: "Smaller, sharper, at the visual center of the dark glass, like one LED under the surface. The most 'icon' of the five at 32 px.", v: ["good", "Strong alt"] },
+  { f: "r11/c-no-star-ring", t: "No star, light ring", s: "rim edge glows", d: "The star removed; the inner edge of the rim glows as a thin even line of light. Quietest, most premium, least 'AI'.", v: ["good", "Alt (no star)"] },
+  { f: "r11/d-led-dot", t: "Status LED", s: "tiny dot near the rim", d: "A single lit LED on the glass near the lower-right rim, like real hardware. Honest, but nearly invisible at icon size.", v: ["warn", "Too subtle"] },
+  { f: "r11/e-star-cleaner", t: "Same spot, cleaner", s: "sharper star + reflection", d: "The original placement, just sharper with a faint reflection below. Better, but still floats.", v: ["warn", "Still floats"] },
+];
+const l10 = document.getElementById("logo10Grid");
+for (const x of ROUND10) {
+  const el = document.createElement("article");
+  el.className = "logo";
+  el.innerHTML = `<img src="${x.f}.png" alt="${x.t} icon variant" loading="lazy">
+    <div class="body"><h3>${x.t}<span>${x.s}</span></h3><p>${x.d}</p>
+    <div class="sizes"><img src="${x.f}.png" width="56" height="56" alt="" style="border-radius:23%"><img src="${x.f}.png" width="32" height="32" alt="" style="border-radius:23%"><small>56 · 32 px, masked</small></div>
+    <div class="verdict ${x.v[0]}">${x.v[1]}</div></div>`;
+  l10.appendChild(el);
+}
+const ROUND9 = [
+  { f: "r10/1-centered-glint", t: "Chrome — rim glint", s: "three-quarter · star on the rim", d: "Whole bud in frame, touch surface up-right, the star sitting exactly on the chrome rim where a specular highlight would be. Reads as a photograph first, a mark second. My pick.", v: ["good", "Recommended icon"] },
+  { f: "r10/2-pad-center-led", t: "Chrome — head-on", s: "ring · star dead center", d: "Straight into the touch surface: chrome ring, black glass, one star at the exact center, ear-tip peeking top-left. The most iconic at 32 px (a ring and a point of light).", v: ["good", "Strong alt"] },
+  { f: "r10/6-pair-chrome", t: "Chrome — the pair", s: "symmetric · two LEDs", d: "Left and right, mirror-polished, a single tiny LED lit on each. Nothing-ad symmetry; the pair reads as earbuds instantly.", v: ["good", "Alt (pair)"] },
+  { f: "r10/3-no-star-ring", t: "Chrome — light ring", s: "no star", d: "The round-8 ring idea in chrome: the touch surface edged in cool light, no star at all. Cleanest, slightly cropped right.", v: ["warn", "Alt (no star)"] },
+  { f: "r10/5-floating-shadow", t: "Chrome — floating", s: "floor reflection", d: "Hovering over a dark glossy floor, star centered on the pad. Beautiful ad frame, but the bud gets small at icon size.", v: ["warn", "Hero art"] },
+  { f: "r10/4-top-crop", t: "Chrome — macro", s: "cropped top-right", d: "Extreme macro of the body and tip; the star still floats on a curve, which is the placement you flagged.", v: ["warn", "Dropped"] },
+];
+const l9 = document.getElementById("logo9Grid");
+for (const x of ROUND9) {
+  const el = document.createElement("article");
+  el.className = "logo";
+  el.innerHTML = `<img src="${x.f}.png" alt="${x.t} icon concept" loading="lazy">
+    <div class="body"><h3>${x.t}<span>${x.s}</span></h3><p>${x.d}</p>
+    <div class="sizes"><img src="${x.f}.png" width="56" height="56" alt="" style="border-radius:23%"><img src="${x.f}.png" width="32" height="32" alt="" style="border-radius:23%"><small>56 · 32 px, masked</small></div>
+    <div class="verdict ${x.v[0]}">${x.v[1]}</div></div>`;
+  l9.appendChild(el);
+}
+const ROUND8 = [
+  { f: "r9/1b-light-ring-final", t: "The ring — final", s: "glossy graphite · cool white", d: "A stemless graphite bud, three-quarter view, its touch surface outlined by one thin ring of light: the assistant is listening. Product-shot realism, zero cuteness, unmistakably an earbud.", v: ["good", "Recommended icon"] },
+  { f: "r9/2b-dot-matrix-final", t: "The dot pad — final", s: "matte graphite · LED grid", d: "Head-on, the touch surface is a fine LED dot grid with a small spark lit in cool white, Nothing-Glyph style. The most 'OpenAI dots' of anything on the board; also the seed of the in-app voice-state UI.", v: ["good", "System glyph / alt"] },
+  { f: "r9/3-voice-halo", t: "The halo", s: "concentric light rings", d: "A bud floating inside three thin rings of light, a voice wave frozen mid-pulse. Cinematic, but the rings read Bluetooth / ANC ad.", v: ["warn", "Alt"] },
+  { f: "r9/5-pair-arc", t: "The pair", s: "signal arc", d: "Two buds joined by a thread of light. Slick, but it says pairing, not intelligence.", v: ["warn", "Dropped"] },
+  { f: "r9/6-tip-portal", t: "The portal", s: "glowing ear-tip", d: "Seen from the ear-tip, the sound channel lit from within. Reads smart-speaker / sci-fi eye.", v: ["warn", "Dropped"] },
+  { f: "r9/4-chrome-spark", t: "The chrome", s: "mirror polish", d: "Luxurious, but cropped so tight it reads as a chrome bowl, not an earbud.", v: ["warn", "Dropped"] },
+];
+const l8 = document.getElementById("logo8Grid");
+for (const x of ROUND8) {
+  const el = document.createElement("article");
+  el.className = "logo";
+  el.innerHTML = `<img src="${x.f}.png" alt="${x.t} icon concept" loading="lazy">
+    <div class="body"><h3>${x.t}<span>${x.s}</span></h3><p>${x.d}</p>
+    <div class="sizes"><img src="${x.f}.png" width="56" height="56" alt=""><img src="${x.f}.png" width="32" height="32" alt=""><small>56 · 32 px</small></div>
+    <div class="verdict ${x.v[0]}">${x.v[1]}</div></div>`;
+  l8.appendChild(el);
+}
+const ROUND7 = [
+  { f: "r8/1b-quotes-clay-final", t: "“ — final", s: "clay pair on cobalt", d: "Two stemless buds sitting exactly where opening quote marks sit, ear-tips as the tails; the spark lower-right is where the first word begins. Earbuds that quote you. The pair is the pun, and only earbuds come in pairs.", v: ["good", "Recommended icon"] },
+  { f: "r8/2b-quotes-flat-final", t: "“ — glyph", s: "flat, two colors + spark", d: "The same idea as a flat mark: two circles with tapered tails, a grille dot in each. Notification glyph and wordmark partner; redraw as exact SVG.", v: ["good", "Glyph"] },
+  { f: "r8/4b-bulb-final", t: "The bulb", s: "frosted glass · navy", d: "A stemless bud in frosted glass with a spark floating inside as the filament: an idea in your ear. Luminous, instantly readable, the safest of the three.", v: ["good", "Strong alt"] },
+  { f: "r8/3-sprout", t: "The sprout", s: "clay · bone", d: "A bud that buds: a tiny sprout growing from the earbud, the spark as pollen. Tender and witty; the green makes it read plant-app before assistant.", v: ["warn", "Charming alt"] },
+  { f: "r8/5-comma", t: "The comma", s: "flat cobalt", d: "One bud as a comma: the pause before the answer. Clean, but it drifts toward a generic chat-app mark.", v: ["warn", "Too generic"] },
+  { f: "r8/6-orb", t: "The orb", s: "glossy", d: "The grille as a crystal ball with a spark inside. Premium, but reads camera lens or smart speaker.", v: ["warn", "Dropped"] },
+];
+const l7 = document.getElementById("logo7Grid");
+for (const x of ROUND7) {
+  const el = document.createElement("article");
+  el.className = "logo";
+  el.innerHTML = `<img src="${x.f}.png" alt="${x.t} icon concept" loading="lazy">
+    <div class="body"><h3>${x.t}<span>${x.s}</span></h3><p>${x.d}</p>
+    <div class="sizes"><img src="${x.f}.png" width="56" height="56" alt=""><img src="${x.f}.png" width="32" height="32" alt=""><small>56 · 32 px</small></div>
+    <div class="verdict ${x.v[0]}">${x.v[1]}</div></div>`;
+  l7.appendChild(el);
+}
+const ROUND6 = [
+  { f: "r7/1b-qmark-clay-final", t: "Hmm? — final (dark)", s: "peach clay on cobalt", d: "The ear is a question mark; the earbud is its dot, with the glint where the thought lands. Reads '?' first, ear second, earbud third. Refined hook and lobe, bud centered under the terminal.", v: ["good", "Recommended icon"] },
+  { f: "r7/1c-qmark-clay-light", t: "Hmm? — final (light)", s: "cobalt clay on bone", d: "Same sculpt, brand-color ear on warm off-white. Less fleshy, more ownable; arguably the stronger of the two. Ship both as the icon's dark / light appearances.", v: ["good", "Light appearance"] },
+  { f: "r7/2-qmark-flat", t: "Hmm? — glyph", s: "flat, two colors", d: "The same idea reduced to a thick '?' whose hook is an ear, the dot an earbud with its grille. This becomes the monochrome / notification glyph and the wordmark partner; I'll redraw it as exact SVG.", v: ["good", "Glyph"] },
+  { f: "r7/5-thinking-ear", t: "The thinking ear", s: "cobalt", d: "The helix flows into a thought bubble holding the spark. Charming, a bit soft for an icon; good empty-state art.", v: ["warn", "Illustration"] },
+  { f: "r7/4-long-press", t: "The long press", s: "macro clay", d: "The product gesture: a fingertip on the bud in the ear, spark at contact. Honest and tactile, but at icon size it's just skin.", v: ["warn", "Dropped"] },
+  { f: "r7/3-wave-ear", t: "The wave ear", s: "monoline", d: "Ear and waveform as one line. Clean, but it reads hearing-aid before assistant.", v: ["warn", "Dropped"] },
+];
+const l6 = document.getElementById("logo6Grid");
+for (const x of ROUND6) {
+  const el = document.createElement("article");
+  el.className = "logo";
+  el.innerHTML = `<img src="${x.f}.png" alt="${x.t} icon concept" loading="lazy">
+    <div class="body"><h3>${x.t}<span>${x.s}</span></h3><p>${x.d}</p>
+    <div class="sizes"><img src="${x.f}.png" width="56" height="56" alt=""><img src="${x.f}.png" width="32" height="32" alt=""><small>56 · 32 px</small></div>
+    <div class="verdict ${x.v[0]}">${x.v[1]}</div></div>`;
+  l6.appendChild(el);
+}
+const ROUND5 = [
+  { f: "r6/3b-thinker-stemless", t: "The listener — final", s: "matte clay · ink navy", d: "A stemless bud as a character, cropped by the frame, head cocked to listen, eyes up at the spark. The thinker pose reduced to a tilt. This is the one I'd put on the wall.", v: ["good", "Recommended icon"] },
+  { f: "r6/1b-grille-spark", t: "The grille", s: "macro · anodized · one lit hole", d: "An earbud's speaker mesh at extreme macro, one hole lit from inside with a tiny spark. Pure material, zero cuteness, instantly 'sound hardware'. The grown-up alternative.", v: ["good", "Strong alt (material)"] },
+  { f: "r6/5-whisper-bubble", t: "The whisper", s: "ceramic · speech bubble", d: "The earbud IS a speech bubble: it talks back. One glossy object, grille facing you, spark as a glint. Clever and quiet.", v: ["good", "Alt (wit)"] },
+  { f: "r6/6b-peek-stemless", t: "The peek", s: "matte · sky", d: "Stemless bud sliding in from the right edge, watching the spark. The composition the museum loves (enormous negative space, object cropped), calmer eyes after the fix.", v: ["warn", "Alt (gentle)"] },
+  { f: "r6/2-ear-crop", t: "The ear", s: "clay · cobalt", d: "Intelligence literally in your ear. The most memorable image of the whole project and the most divisive; a giant ear on a home screen is a bold bet.", v: ["warn", "Bold bet"] },
+  { f: "r6/4-dot-grille", t: "The grid", s: "exact SVG · negative-space spark", d: "The mesh as a perfect hexagonal dot grid; the spark is the holes that aren't there. Built in code, so it's flawless and infinitely scalable. Best as the monochrome / notification glyph.", v: ["warn", "Use for glyphs"] },
+];
+const l5 = document.getElementById("logo5Grid");
+for (const x of ROUND5) {
+  const el = document.createElement("article");
+  el.className = "logo";
+  const ext = x.f.endsWith("dot-grille") ? "svg" : "png";
+  el.innerHTML = `<img src="${x.f}.${ext}" alt="${x.t} icon concept" loading="lazy">
+    <div class="body"><h3>${x.t}<span>${x.s}</span></h3><p>${x.d}</p>
+    <div class="sizes"><img src="${x.f}.${ext}" width="56" height="56" alt=""><img src="${x.f}.${ext}" width="32" height="32" alt=""><small>56 · 32 px</small></div>
+    <div class="verdict ${x.v[0]}">${x.v[1]}</div></div>`;
+  l5.appendChild(el);
+}
+const ROUND4 = [
+  { f: "r5/2-ring-dot", t: "The ear — final pick", s: "broken ring · dot · spark", d: "An earbud head-on: ear-tip ring, driver dot, and the ring breaks where the sound slips out and becomes a spark. It's also an eye, and an O. The most ownable mark of the set.", v: ["good", "Recommended"] },
+  { f: "r5/1-orbit", t: "The orbit", s: "circle · sweep · spark", d: "A bud with one sound-wave orbiting through, tapering into the spark. The most Grok of the set; gorgeous, but it reads planet-first, and Saturn marks are everywhere.", v: ["good", "Strong alt"] },
+  { f: "r5/4-dots-w", t: "The dot bloom", s: "OpenAI dots", d: "The bud built purely from dots, dissolving into a thought that ends in the spark. Trendiest of the four; loses detail below 48 px, so it's a wordmark partner, not an icon.", v: ["warn", "Brand art, not icon"] },
+  { f: "r5/3-radial-w", t: "The burst", s: "radial ticks", d: "A bud radiating sound, one tick swapped for the spark. Clean, but it reads sun / loading spinner before it reads earbud.", v: ["warn", "Too generic"] },
+  { f: "r5/2-ring-dot-icon", t: "The ear — app icon", s: "white on cobalt", d: "The final pick as the launcher tile. Survives every size; the gap and spark stay legible even at notification-glyph scale.", v: ["good", "Ship this tile"] },
+  { f: "r5/1-orbit-icon", t: "The orbit — app icon", s: "white on cobalt", d: "The alt as a tile, for comparison on the same shelf.", v: ["warn", "Alt tile"] },
+];
+const l4 = document.getElementById("logo4Grid");
+for (const x of ROUND4) {
+  const el = document.createElement("article");
+  el.className = "logo";
+  el.innerHTML = `<img src="${x.f}.png" alt="${x.t} logo concept" loading="lazy">
+    <div class="body"><h3>${x.t}<span>${x.s}</span></h3><p>${x.d}</p>
+    <div class="sizes"><img src="${x.f}.png" width="56" height="56" alt=""><img src="${x.f}.png" width="32" height="32" alt=""><small>56 · 32 px</small></div>
+    <div class="verdict ${x.v[0]}">${x.v[1]}</div></div>`;
+  l4.appendChild(el);
+}
+const ROUND3 = [
+  { f: "r4/6-mono-refined", t: "Geometric case — mono", s: "black on white", d: "The case mark at its cleanest. You liked it but wanted better; round 4 above is the answer.", v: ["warn", "Superseded by round 4"] },
+  { f: "r4/7-final-cobalt", t: "Geometric case — cobalt", s: "cobalt + spark", d: "Same mark in brand color with the spark in the gap.", v: ["warn", "Archive"] },
+  { f: "r4/8-final-icon", t: "Geometric case — tile", s: "white on cobalt", d: "The case family as an app icon, kept for comparison with round 4's tiles.", v: ["warn", "Archive"] },
+];
+const l3 = document.getElementById("logo3Grid");
+for (const x of ROUND3) {
+  const el = document.createElement("article");
+  el.className = "logo";
+  el.innerHTML = `<img src="${x.f}.png" alt="${x.t} logo concept" loading="lazy">
+    <div class="body"><h3>${x.t}<span>${x.s}</span></h3><p>${x.d}</p>
+    <div class="sizes"><img src="${x.f}.png" width="56" height="56" alt=""><img src="${x.f}.png" width="32" height="32" alt=""><small>56 · 32 px</small></div>
+    <div class="verdict ${x.v[0]}">${x.v[1]}</div></div>`;
+  l3.appendChild(el);
+}
+const ROUND2 = [
+  { f: "r3/D-final", t: "The listener — final", s: "ink navy · bone · lemon", d: "The bud peeks up from the bottom edge; its listening arcs end in a spark, so hearing literally becomes an idea. Editorial, confident, nothing like AirPods. My recommendation.", v: ["good", "Recommended logo + icon"] },
+  { f: "r3/A-peek3d-fix", t: "Soft 3D peek — final", s: "matte clay · sky blue", d: "The friendly one: a bud rises out of a generic pill case, eyes level after the fix, the spark sits where the charging LED lives. Closest to your reference, but grown up.", v: ["good", "Warmest; strong alt"] },
+  { f: "r3/C-glass-fix", t: "Liquid glass — final", s: "frosted glass · periwinkle", d: "The premium one: a frosted case with the idea glowing inside the lid. The ghost became a real bud with an ear-tip. Delicate below 48 px, so better as a hero image than an icon.", v: ["warn", "Hero art, not icon"] },
+  { f: "r2/2-peek-soft3d", t: "Soft 3D peek — before", s: "pre-fix", d: "First pass: uneven eyes and an ear-tip horn growing out of its head. Kept to show what the anomaly pass caught.", v: ["warn", "Superseded by the fix"] },
+  { f: "r2/3-monoline", t: "Monoline sketch", s: "black on off-white", d: "One continuous line, bud peeking over the rim, spark where it's looking. Witty and tiny-size safe; would make a great embroidered / engraved mark, but quieter than you asked for.", v: ["warn", "Nice, but quiet"] },
+  { f: "r2/6-two-buds-whisper", t: "The whisperers", s: "Pixar-ish", d: "Two buds sharing a secret. Charming, but one grew a hand, and hands on earbuds is nightmare material. Could become an empty-state illustration someday.", v: ["warn", "Illustration, not logo"] },
+];
+const l2 = document.getElementById("logo2Grid");
+for (const x of ROUND2) {
+  const el = document.createElement("article");
+  el.className = "logo";
+  el.innerHTML = `<img src="${x.f}.png" alt="${x.t} logo concept" loading="lazy">
+    <div class="body"><h3>${x.t}<span>${x.s}</span></h3><p>${x.d}</p>
+    <div class="sizes"><img src="${x.f}.png" width="56" height="56" alt=""><img src="${x.f}.png" width="32" height="32" alt=""><small>56 · 32 px</small></div>
+    <div class="verdict ${x.v[0]}">${x.v[1]}</div></div>`;
+  l2.appendChild(el);
+}
+const lg = document.getElementById("logoGrid");
+for (const x of LOGOS) {
+  const el = document.createElement("article");
+  el.className = "logo";
+  el.innerHTML = `<img src="r1/${x.f}.png" alt="${x.t} logo concept" loading="lazy">
+    <div class="body"><h3>${x.t}<span>${x.s}</span></h3><p>${x.d}</p>
+    <div class="sizes"><img src="r1/${x.f}.png" width="56" height="56" alt=""><img src="r1/${x.f}.png" width="32" height="32" alt=""><small>56 · 32 px</small></div>
+    <div class="verdict ${x.v[0]}">${x.v[1]}</div></div>`;
+  lg.appendChild(el);
+}
+</script>

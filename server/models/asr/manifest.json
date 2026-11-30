@@ -1,0 +1,21 @@
+{
+ "version": "kroko-en-2025-08-06",
+ "files": [
+  {
+   "name": "encoder.onnx",
+   "size": 70092599
+  },
+  {
+   "name": "decoder.onnx",
+   "size": 617488
+  },
+  {
+   "name": "joiner.onnx",
+   "size": 336817
+  },
+  {
+   "name": "tokens.txt",
+   "size": 6310
+  }
+ ]
+}

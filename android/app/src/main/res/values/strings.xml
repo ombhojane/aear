@@ -1,0 +1,4 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="access_desc">Lets aear do things inside apps when you ask by voice: search, add to cart, fill a field. It only acts while running a task you asked for, and always asks before ordering, paying, sending or deleting. It never operates banking or UPI apps.</string>
+</resources>

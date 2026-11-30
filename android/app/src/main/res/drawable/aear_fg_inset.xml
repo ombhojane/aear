@@ -1,0 +1,4 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- aear logo (brand/logos/r11/c-no-star-ring) scaled into the 72dp visible zone of the 108dp adaptive layer -->
+<inset xmlns:android="http://schemas.android.com/apk/res/android"
+    android:drawable="@mipmap/aear_fg" android:inset="16dp" />
