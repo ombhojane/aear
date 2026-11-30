@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>aear — pitch deck</title>
+<style>
+  @page { size: 1280px 720px; margin: 0; }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { font-family: "Inter Tight", -apple-system, "Helvetica Neue", Arial, sans-serif; color: #F4F5F7; background: #050608; }
+  .slide {
+    width: 1280px; height: 720px; padding: 72px 88px; page-break-after: always;
+    background: #050608; position: relative; overflow: hidden;
+    display: flex; flex-direction: column;
+  }
+  .slide:last-child { page-break-after: auto; }
+  .num { position: absolute; right: 88px; bottom: 48px; color: #4A505C; font-size: 15px; }
+  .brand { position: absolute; left: 88px; bottom: 48px; color: #4A505C; font-size: 15px; font-weight: 600; }
+  h1 { font-size: 76px; line-height: 1.02; letter-spacing: -0.04em; font-weight: 650; max-width: 11ch; }
+  h2 { font-size: 46px; letter-spacing: -0.03em; font-weight: 650; margin-bottom: 34px; }
+  p, li { font-size: 25px; line-height: 1.45; color: #C9CDD6; }
+  .lead { font-size: 30px; color: #E8EAEE; max-width: 26em; }
+  ul { list-style: none; display: grid; gap: 16px; }
+  li::before { content: "—  "; color: #5A606C; }
+  b { color: #F4F5F7; font-weight: 600; }
+  .cols { display: grid; grid-template-columns: 1fr 1fr; gap: 48px; }
+  .big { font-size: 64px; font-weight: 650; letter-spacing: -0.03em; color: #F4F5F7; line-height: 1; }
+  .stat p { margin-top: 10px; font-size: 22px; }
+  table { border-collapse: collapse; width: 100%; font-size: 20px; }
+  th { text-align: left; color: #8E93A0; font-weight: 500; padding: 0 16px 12px 0; border-bottom: 1px solid #262B33; }
+  td { padding: 13px 16px 13px 0; border-bottom: 1px solid #1B1E24; color: #C9CDD6; vertical-align: top; line-height: 1.35; }
+  td:first-child { color: #F4F5F7; font-weight: 600; white-space: nowrap; }
+  .cover { justify-content: center; background: radial-gradient(ellipse 60% 70% at 85% 50%, rgba(126,156,199,.16), transparent 70%), #050608; }
+  .cover .lead { margin-top: 30px; }
+  .links p { font-size: 26px; margin-bottom: 14px; }
+</style>
+</head>
+<body>
+
+<section class="slide cover">
+  <h1>Bringing intelligence to every earbud.</h1>
+  <p class="lead">aear turns the Bluetooth earbuds you already own into a voice assistant that gets things done on your phone. In Hindi, English, or both.</p>
+  <span class="brand">aear</span><span class="num">1</span>
+</section>
+
+<section class="slide">
+  <h2>The problem</h2>
+  <ul>
+    <li>Using a phone needs your eyes and your hands. Many times a day you have neither: riding, cooking, carrying bags, holding a child, or working.</li>
+    <li>For people who cannot see the screen well, every app is hard. Unlabelled buttons and changing layouts stop simple tasks halfway.</li>
+    <li>Phone assistants answer questions, but rarely finish everyday tasks like “send this on WhatsApp to Sahil” in the mix of Hindi and English people actually speak.</li>
+    <li>Millions of Indians already wear Bluetooth earbuds all day. Today those earbuds can only play audio.</li>
+  </ul>
+  <span class="brand">aear</span><span class="num">2</span>
+</section>
+
+<section class="slide">
+  <h2>The solution</h2>
+  <div class="cols">
+    <div>
+      <p class="lead" style="font-size:27px">Press and hold an earbud. Say what you want. aear does it and tells you in your ear.</p>
+      <p style="margin-top:28px">No new hardware. No screen. No commands to learn. It replies in the language you used, and keeps listening for a follow-up.</p>
+    </div>
+    <ul>
+      <li><b>Messages and calls</b> on WhatsApp or SMS, to the right contact</li>
+      <li><b>Music</b> on Spotify, YouTube or YouTube Music</li>
+      <li><b>Reminders, timers and alarms</b>, spoken when they go off</li>
+      <li><b>Notifications</b> read out on request</li>
+      <li><b>Tasks inside apps</b> (optional), always asking before an order</li>
+      <li><b>Learns your habits</b>, like which Sahil you mean</li>
+    </ul>
+  </div>
+  <span class="brand">aear</span><span class="num">3</span>
+</section>
+
+<section class="slide">
+  <h2>Who it is for</h2>
+  <div class="cols">
+    <div class="stat">
+      <div class="big">~19 million</div>
+      <p>wearables sold in India in one quarter are earbuds (IDC: 27M wearables in Q2 2025, about 71% earbuds). Every one of them can run aear.</p>
+      <div class="big" style="margin-top:40px">34 million</div>
+      <p>Indians are blind or have serious vision loss (National Blindness and Visual Impairment Survey). For them, voice is the only way in.</p>
+    </div>
+    <ul>
+      <li><b>First users:</b> people with low vision, older users, and anyone whose hands are busy at work, like delivery riders and shopkeepers.</li>
+      <li><b>Then:</b> every Android user with Bluetooth earbuds who wants their phone to stay in their pocket.</li>
+      <li>Built and tested on ₹1,099 boAt earbuds and a mid-range OPPO phone, the setup most Indians actually have.</li>
+    </ul>
+  </div>
+  <span class="brand">aear</span><span class="num">4</span>
+</section>
+
+<section class="slide">
+  <h2>What works today</h2>
+  <ul>
+    <li>Android app with a full voice loop: earbud long-press or tap, listen until you stop talking, answer in your ear, then listen for a follow-up.</li>
+    <li>Real tasks verified on a real phone: WhatsApp and SMS sent to the right contact, calls, Spotify and YouTube playback, timers, reminders, notifications.</li>
+    <li>Hindi, English and mixed speech, answered in the same language.</li>
+    <li>67 of 67 tasks pass in our automated test suite. About 3 seconds from the end of your sentence to the answer.</li>
+    <li>Safety built in: reads back before sending, never places an order without a yes, never opens banking or UPI apps.</li>
+  </ul>
+  <span class="brand">aear</span><span class="num">5</span>
+</section>
+
+<section class="slide">
+  <h2>What it depends on</h2>
+  <table>
+    <tr><th>Service</th><th>What it does</th><th>Cost today</th><th>If it gets costly or stops</th></tr>
+    <tr><td>OpenAI gpt-6-luna</td><td>Understands the request and picks the action</td><td>$0.10 / $0.50 per 1M tokens</td><td>Tools are model-agnostic. Tested backups pass 89–95%. Long term: a small model on the phone.</td></tr>
+    <tr><td>OpenAI speech-to-text</td><td>Turns your voice into text (two models in parallel)</td><td>about $0.005 per minute</td><td>Swap provider, or run on-device speech recognition for common commands.</td></tr>
+    <tr><td>Android text-to-speech</td><td>Speaks the answer</td><td>Free, on the phone</td><td>No outside dependency.</td></tr>
+    <tr><td>Google Cloud Run</td><td>Hosts the server</td><td>Pay per use, near zero at idle</td><td>Standard Docker container. Runs on any host.</td></tr>
+    <tr><td>Android accessibility</td><td>Optional: tapping through apps</td><td>Free</td><td>Off by default. Calls, messages, music and reminders work without it.</td></tr>
+  </table>
+  <p style="margin-top:22px;font-size:21px">One command costs about ₹0.10–0.15. A heavy user (20 commands a day) costs about ₹75 a month.</p>
+  <span class="brand">aear</span><span class="num">6</span>
+</section>
+
+<section class="slide">
+  <h2>Launch plan</h2>
+  <div class="cols">
+    <ul>
+      <li><b>First 100 users:</b> partner with blind associations and schools for a guided beta. Their feedback shapes the product.</li>
+      <li><b>First 10,000:</b> short Hinglish demo videos on Instagram and YouTube showing real tasks done hands-free.</li>
+      <li><b>Play Store</b> launch with a free tier.</li>
+    </ul>
+    <ul>
+      <li><b>Grow:</b> word of mouth. One person using it on a bus shows ten others.</li>
+      <li><b>Partners:</b> earbud brands like boAt, Boult and Noise, as a companion app that makes their earbuds smarter.</li>
+      <li><b>Revenue:</b> free for everyday commands, a paid plan for heavy use and longer conversations.</li>
+    </ul>
+  </div>
+  <span class="brand">aear</span><span class="num">7</span>
+</section>
+
+<section class="slide links">
+  <h2>Try it</h2>
+  <p><b>Website and app download:</b> aear.omisaur.app</p>
+  <p><b>Code:</b> github.com/ombhojane/aear</p>
+  <p style="margin-top:30px">Next: a wake word trained for Indian voices, more Indian languages, and a smaller model that runs on the phone so aear works offline and costs nothing per command.</p>
+  <span class="brand">aear</span><span class="num">8</span>
+</section>
+
+</body>
+</html>

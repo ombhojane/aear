@@ -1,0 +1,12 @@
+# docker compose up  →  open http://localhost:3000
+# Starts the aear server: the landing page (with the Android app download) at /, and the voice API the app talks to.
+# No keys needed to start. Without OPENAI_API_KEY the voice features answer "key not set".
+services:
+  aear:
+    build: ./server
+    ports:
+      - "3000:8080"
+    environment:
+      PORT: "8080"
+      OPENAI_API_KEY: ${OPENAI_API_KEY:-}
+      OMI_DEVICE_SECRET: ${OMI_DEVICE_SECRET:-}

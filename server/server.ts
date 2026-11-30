@@ -3,7 +3,7 @@
 import { deviceArt, runTool } from "./tools";
 import { agentOutcome, agentStep } from "./agent";
 import { turn } from "./brain";
-import { BRAIN_MODEL, transcribe, transcribeShort } from "./openai";
+import { BRAIN_MODEL, OPENAI_KEY, transcribe, transcribeShort } from "./openai";
 
 const PORT = Number(process.env.PORT ?? 8787);
 const DEVICE_SECRET = process.env.OMI_DEVICE_SECRET ?? ""; // set in prod; empty = local dev
@@ -34,6 +34,8 @@ Bun.serve({
       return new Response("nope", { status: 401 });
     try {
       if (url.pathname === "/health") return Response.json({ ok: true, brain: BRAIN_MODEL });
+      if (!OPENAI_KEY && (url.pathname === "/turn" || url.pathname === "/wake/verify"))
+        return Response.json({ reply: "OpenAI key not set. Add OPENAI_API_KEY to .env to turn on voice.", done: true, error: "key not set" });
       if (url.pathname === "/turn" && req.method === "POST") {
         const body: any = await req.json();
         // Voice: the phone sends what it recorded; we transcribe it here and run the same turn.
